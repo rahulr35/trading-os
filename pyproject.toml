@@ -7,6 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.11",
     "sqlalchemy>=2.0",
+    "uuid6>=2025.0.1"
 ]
 
 [dependency-groups]
