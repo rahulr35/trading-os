@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Any
+from datetime import datetime
 from uuid import UUID
 
 from trading_os.common.clock import utc_now
@@ -17,7 +17,7 @@ class EvidenceId:
 
 @dataclass(frozen=True, slots=True)
 class EvidenceMetadata:
-    created_at: Any
+    created_at: datetime
 
     @classmethod
     def create(cls) -> "EvidenceMetadata":
