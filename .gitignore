@@ -5,3 +5,9 @@ __pycache__/
 .pyright/
 *.pyc
 .env
+*.zip
+# Runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
