@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
 from trading_os.config.settings import settings
-from trading_os.persistence import Base
+from trading_os.persistence.base import Base
 
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
