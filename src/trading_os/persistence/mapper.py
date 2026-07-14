@@ -6,7 +6,9 @@ from trading_os.domain.value_objects import (
     EvidenceId,
     EvidenceMetadata,
 )
+# from datetime import UTC
 from trading_os.persistence.models import EvidenceRecord
+from trading_os.common.clock import ensure_utc
 
 
 class EvidenceMapper:
@@ -34,7 +36,7 @@ class EvidenceMapper:
             id=EvidenceId(UUID(record.id)),
             source=EvidenceSource(record.source),
             evidence_type=EvidenceType(record.evidence_type),
-            captured_at=record.captured_at,
+            captured_at=ensure_utc(record.captured_at),
             correlation_id=(
                 EvidenceId(UUID(record.correlation_id))
                 if record.correlation_id is not None
@@ -42,6 +44,6 @@ class EvidenceMapper:
             ),
             payload=record.payload,
             metadata=EvidenceMetadata(
-                created_at=record.created_at,
+                created_at=ensure_utc(record.created_at),
             ),
         )
