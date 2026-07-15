@@ -22,6 +22,4 @@ class Evidence:
 
     id: EvidenceId = field(default_factory=EvidenceId.generate)
 
-    metadata: EvidenceMetadata = field(
-        default_factory=EvidenceMetadata.create
-    )
+    metadata: EvidenceMetadata = field(default_factory=EvidenceMetadata.create)

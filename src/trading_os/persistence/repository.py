@@ -25,16 +25,12 @@ class EvidenceRepository:
 
     def get(self, evidence_id: EvidenceId) -> Evidence:
         with Session(get_engine()) as session:
-            stmt = select(EvidenceRecord).where(
-                EvidenceRecord.id == str(evidence_id.value)
-            )
+            stmt = select(EvidenceRecord).where(EvidenceRecord.id == str(evidence_id.value))
 
             record = session.scalar(stmt)
 
             if record is None:
-                raise EvidenceNotFoundError(
-                    f"Evidence '{evidence_id.value}' not found."
-                )
+                raise EvidenceNotFoundError(f"Evidence '{evidence_id.value}' not found.")
 
             return EvidenceMapper.from_record(record)
 
@@ -44,7 +40,4 @@ class EvidenceRepository:
 
             records = session.scalars(stmt).all()
 
-            return [
-                EvidenceMapper.from_record(record)
-                for record in records
-            ]
+            return [EvidenceMapper.from_record(record) for record in records]
