@@ -23,7 +23,7 @@ def test_save_and_load_evidence() -> None:
         },
     )
     repository.save(evidence)
-    
+
     loaded = repository.get(evidence.id)
 
     print("Original captured_at :", repr(evidence.captured_at))

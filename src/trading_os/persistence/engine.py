@@ -11,6 +11,7 @@ DATA_DIR.mkdir(exist_ok=True)
 
 _engine: Engine = create_engine(settings.database.url, echo=False)
 
+
 def get_engine() -> Engine:
     return _engine
 

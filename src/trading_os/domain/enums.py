@@ -18,3 +18,4 @@ class EvidenceType(str, Enum):
     SCREENSHOT = "screenshot"
     NEWS = "news"
     ECONOMIC_EVENT = "economic_event"
+    MARKET_DATA = "market_data"

@@ -1,3 +1,5 @@
+set shell := ["pwsh", "-NoProfile", "-Command"]
+
 run:
     python -m trading_os
 
@@ -10,10 +12,8 @@ lint:
 format:
     ruff format .
 
-typecheck:
-    pyright
-
 check:
     ruff check .
+    ruff format --check .
     pyright
     pytest
