@@ -1,116 +1,111 @@
 # Trading OS
 
-Trading OS is a personal trading intelligence platform.
+Trading OS is an evidence-driven trading intelligence platform.
 
-The goal is to build a system that collects trading data, reconstructs what happened during a trading session, and helps answer questions about trading decisions using evidence instead of assumptions.
+Its purpose is to help traders understand **what happened, why it happened, and how they can improve** by combining structured trading data, market context, and AI-powered reasoning.
 
-This project is being built one feature at a time with a strong focus on clean architecture, maintainability, and simplicity.
-
----
-
-## Why Trading OS?
-
-Trading platforms provide data, but they don't always provide answers.
-
-Questions like these are often difficult to answer:
-
-* Why did I enter this trade?
-* What changed between entry and exit?
-* Was this trade part of my plan?
-* How often do I repeat the same mistakes?
-* What evidence supported this decision?
-
-Trading OS aims to answer these questions by building a reliable history of every trading session before using AI to analyze it.
+The system is designed to assist decision-making—not replace it.
 
 ---
 
-## Core Principles
+## Vision
 
-The project follows a few simple principles:
+Trading OS evolves through four stages:
 
-* Evidence comes first.
-* AI works on structured information, not raw trading data.
-* Every conclusion should be traceable.
-* Prefer deterministic solutions over AI whenever possible.
-* Build one vertical slice at a time.
-* Keep the design simple.
+1. **Trading Intelligence** — Learn from historical trades.
+2. **Market Intelligence** — Understand market structure and context.
+3. **Decision Intelligence** — Produce evidence-backed trading recommendations.
+4. **Assisted Execution** — Execute and monitor trades safely.
 
----
+The first production milestone (MVP) is:
 
-## Current Status
-
-Trading OS is currently under active development.
-
-Sprint 1 focused on building the project foundation, including:
-
-* Project structure
-* Development environment
-* Logging
-* Testing setup
-* CI pipeline
-* Engineering standards
-
-The next sprint will begin implementing the first functional capability.
+> **Explain why a historical trade succeeded or failed.**
 
 ---
 
-## Project Structure
+## Architecture
+
+Trading OS follows Clean Architecture.
+
+```text
+CLI
+    ↓
+Application
+    ↓
+Services
+    ↓
+Domain
+    ↑
+Persistence
+```
+
+The Domain contains the business rules and has no dependency on infrastructure.
+
+---
+
+## Repository Structure
 
 ```text
 trading-os/
-├── docs/          Project documentation
-├── src/           Application source code
-├── tests/         Unit and integration tests
-├── scripts/       Utility scripts
-└── .github/       CI workflows
+├── docs/
+├── src/
+├── tests/
+├── scripts/
+└── .github/
 ```
 
 ---
 
-## Getting Started
+## Development
 
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd trading-os
-```
-
-Create a virtual environment and install the project:
+### Setup
 
 ```bash
 uv sync
 ```
 
-Run the test suite:
+### Quality Gate
+
+Before every commit, run:
 
 ```bash
-pytest
+just check
 ```
 
-Run linting:
+This executes:
 
-```bash
-ruff check .
-```
+- Ruff
+- Ruff Format
+- Pyright
+- Pytest
+
+Every merge to `main` must pass the quality gate.
 
 ---
 
 ## Documentation
 
-Project documentation can be found under the `docs/` directory.
+Project documentation is available under `docs/`.
 
-Important documents include:
-
-* `docs/VISION.md` – Why the project exists.
-* `docs/architecture/system-overview.md` – High-level architecture.
-* `docs/progress/` – Sprint summaries.
-* `docs/backlog/future-ideas.md` – Ideas for future development.
+- `vision.md`
+- `architecture.md`
+- `roadmap.md`
+- `engineering.md`
+- `technical-debt.md`
 
 ---
 
-## Project Status
+## Development Principles
 
-This repository is being developed as a long-term engineering project.
+- Evidence over assumptions.
+- One business capability per commit.
+- Small vertical slices.
+- Feature branches only.
+- Keep the Domain independent of infrastructure.
+- Record technical debt instead of leaving TODOs.
 
-The focus is on building a clean, maintainable platform rather than delivering features as quickly as possible.
+---
+
+## License
+
+This project is currently under active development.

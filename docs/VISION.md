@@ -1,62 +1,108 @@
-# Vision
+# Trading OS Vision
 
-## Why this project exists
+## Purpose
 
-Trading generates a lot of data, but data alone is not very useful.
+Trading OS is an evidence-driven trading intelligence platform.
 
-Broker reports show orders, positions, and profit or loss, but they rarely explain *why* something happened or *what can be learned* from it.
+Its purpose is not to automate trading.
 
-Trading OS is an attempt to bridge that gap.
+Its purpose is to help traders understand:
 
-The goal is to build a system that reconstructs trading activity from available evidence and turns it into useful knowledge.
+- what happened,
+- why it happened,
+- how they can improve,
+- and eventually make evidence-backed trading decisions.
 
-Instead of looking at isolated trades, the system should help answer questions such as:
-
-* Why was this trade taken?
-* What information was available at that time?
-* Did I follow my trading plan?
-* What patterns appear across multiple trading sessions?
-* What can I improve?
-
-The answers should be based on evidence, not assumptions.
+Trading OS learns from both the market and the trader.
 
 ---
 
-## Long-Term Goal
+# Philosophy
 
-The long-term goal is to build a platform that helps traders understand their decisions and continuously improve their trading process.
+Every decision must be backed by evidence.
 
-The system should be able to:
+The system continuously reconstructs trading activity, extracts knowledge, and uses AI to provide transparent recommendations.
 
-* Collect trading data from different sources.
-* Preserve that data as evidence.
-* Reconstruct what happened during a trading session.
-* Build knowledge from repeated observations.
-* Use AI to answer questions based on structured knowledge.
-
-AI is an assistant, not the source of truth.
+The AI is an advisor, not an autonomous trader.
 
 ---
 
-## Engineering Philosophy
+# Long-Term Vision
 
-This project is built with a few simple principles.
+Trading OS evolves through four stages.
 
-* Keep the design simple.
-* Build one capability at a time.
-* Prefer deterministic solutions over AI.
-* Write code that is easy to understand and maintain.
-* Document important decisions.
-* Improve the system incrementally.
+## Stage 1 — Trading Intelligence
 
-The goal is to build software that can grow over time without becoming difficult to maintain.
+Understand the trader.
+
+Capabilities:
+
+- Import trading history
+- Reconstruct trades
+- Analyze performance
+- Explain losses
+- Identify recurring patterns
+- Answer questions about historical trades
+
+Example:
+
+Why did I lose money on Trade #124?
 
 ---
 
-## What Success Looks Like
+## Stage 2 — Market Intelligence
 
-Trading OS is successful if it helps answer questions that are difficult to answer today.
+Understand the market.
 
-Success is not measured by the number of features.
+Capabilities:
 
-It is measured by whether the system can explain trading decisions with confidence and evidence.
+- Quotes
+- Candles
+- Supply & Demand
+- Multi-timeframe analysis
+- News
+- Economic events
+
+---
+
+## Stage 3 — Decision Intelligence
+
+Combine trader knowledge with market knowledge.
+
+Examples:
+
+- Similar historical setups
+- Confidence scoring
+- Risk assessment
+- Evidence-backed recommendations
+
+---
+
+## Stage 4 — Assisted Execution
+
+Execute decisions safely.
+
+Capabilities:
+
+- Paper trading
+- Live trading
+- Trade monitoring
+- Continuous learning
+
+Execution is the final stage—not the starting point.
+
+---
+
+# MVP
+
+The first production milestone is:
+
+Trading OS can explain why a historical trade succeeded or failed.
+
+If the system can reliably answer that question, the MVP is considered successful.
+
+---
+
+# Core Principle
+
+Evidence → Knowledge → Intelligence → Decision
