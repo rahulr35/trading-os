@@ -7,7 +7,6 @@ from datetime import UTC, datetime
 from trading_os.domain.market.exchange import Exchange
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
-from trading_os.domain.trading.trade_execution import TradeExecution
 from trading_os.domain.trading.trade_side import TradeSide
 
 
@@ -25,6 +24,7 @@ def create_execution() -> TradeExecution:
         price=1500.50,
         executed_at=datetime.now(UTC),
     )
+
 
 def create_trade() -> Trade:
     execution = create_execution()

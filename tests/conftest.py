@@ -10,4 +10,3 @@ def initialize_test_database() -> None:
 
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
-
