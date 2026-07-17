@@ -140,3 +140,9 @@ The current MVP integrates with a single provider. Keeping a small number of har
 **Trigger**
 
 Refactor when multiple infrastructure components require configurable values or when supporting multiple environments (development, testing, production).
+
+-----------------------
+
+Optimize test database isolation
+
+The current test suite recreates the schema before each test. This is simple and deterministic. Revisit transaction-based isolation if test execution time becomes a bottleneck.

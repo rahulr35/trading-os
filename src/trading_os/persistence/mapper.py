@@ -100,8 +100,8 @@ class TradeMapper:
             exchange=trade.instrument.exchange.value,
             side=trade.side.value,
             quantity=trade.quantity,
-            entry_time=trade.entry_time,
-            exit_time=trade.exit_time,
+            entry_time=ensure_utc(trade.entry_time),
+            exit_time=ensure_utc(trade.exit_time),
         )
 
     @staticmethod
@@ -116,8 +116,8 @@ class TradeMapper:
             ),
             side=TradeSide(model.side),
             quantity=model.quantity,
-            entry_time=model.entry_time,
-            exit_time=model.exit_time,
+            entry_time=ensure_utc(model.entry_time),
+            exit_time=ensure_utc(model.exit_time),
             executions=(),
         )
 

@@ -1,8 +1,13 @@
 import pytest
 
-from trading_os.persistence.engine import initialize_database
+from trading_os.persistence.base import Base
+from trading_os.persistence.engine import get_engine
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(autouse=True)
 def initialize_test_database() -> None:
-    initialize_database()
+    engine = get_engine()
+
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
