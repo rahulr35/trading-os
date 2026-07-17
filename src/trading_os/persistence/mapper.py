@@ -2,13 +2,16 @@ from uuid import UUID
 
 from trading_os.domain.evidence import Evidence
 from trading_os.domain.enums import EvidenceSource, EvidenceType
-from trading_os.domain.value_objects import (
-    EvidenceId,
-    EvidenceMetadata,
-)
+from trading_os.domain.market.exchange import Exchange
+from trading_os.domain.market.instrument import Instrument
+from trading_os.domain.market.market_symbol import MarketSymbol
+from trading_os.domain.trading.trade import Trade
+from trading_os.domain.trading.trade_execution import TradeExecution
+from trading_os.domain.trading.trade_side import TradeSide
+from trading_os.domain.value_objects import EvidenceId, EvidenceMetadata, TradeId
 
 # from datetime import UTC
-from trading_os.persistence.models import EvidenceRecord
+from trading_os.persistence.models import EvidenceRecord, TradeExecutionModel, TradeModel
 from trading_os.common.clock import ensure_utc
 
 
@@ -46,3 +49,79 @@ class EvidenceMapper:
                 created_at=ensure_utc(record.created_at),
             ),
         )
+
+
+class TradeMapper:
+    """Maps between Trade execution and persistence Trade model."""
+
+    @staticmethod
+    def to_trade_execution_model(
+        execution: TradeExecution,
+    ) -> TradeExecutionModel:
+        return TradeExecutionModel(
+            id=execution.id.value,
+            order_id=execution.order_id,
+            exchange_order_id=execution.exchange_order_id,
+            exchange_trade_id=execution.exchange_trade_id,
+            symbol=execution.instrument.symbol.value,
+            exchange=execution.instrument.exchange.value,
+            side=execution.side.value,
+            quantity=execution.quantity,
+            price=execution.price,
+            executed_at=execution.executed_at,
+        )
+
+    @staticmethod
+    def from_trade_execution_model(
+        model: TradeExecutionModel,
+    ) -> TradeExecution:
+        return TradeExecution(
+            id=TradeId(model.id),
+            order_id=model.order_id,
+            exchange_order_id=model.exchange_order_id,
+            exchange_trade_id=model.exchange_trade_id,
+            instrument=Instrument(
+                symbol=MarketSymbol(model.symbol),
+                exchange=Exchange(model.exchange),
+            ),
+            side=TradeSide(model.side),
+            quantity=model.quantity,
+            price=model.price,
+            executed_at=ensure_utc(model.executed_at),
+        )
+
+    @staticmethod
+    def to_trade_model(
+        trade: Trade,
+    ) -> TradeModel:
+        return TradeModel(
+            id=trade.id,
+            symbol=trade.instrument.symbol.value,
+            exchange=trade.instrument.exchange.value,
+            side=trade.side.value,
+            quantity=trade.quantity,
+            entry_time=trade.entry_time,
+            exit_time=trade.exit_time,
+        )
+
+    @staticmethod
+    def from_trade_model(
+        model: TradeModel,
+    ) -> Trade:
+        return Trade(
+            id=model.id,
+            instrument=Instrument(
+                symbol=MarketSymbol(model.symbol),
+                exchange=Exchange(model.exchange),
+            ),
+            side=TradeSide(model.side),
+            quantity=model.quantity,
+            entry_time=model.entry_time,
+            exit_time=model.exit_time,
+            executions=(),
+        )
+
+
+# TODO:
+# Persist execution relationships once trade reconstruction
+# becomes position-based.

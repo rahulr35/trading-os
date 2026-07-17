@@ -1,8 +1,9 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.trading.trade_side import TradeSide
+from trading_os.domain.value_objects import TradeId
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,3 +28,4 @@ class TradeExecution:
     price: float
 
     executed_at: datetime
+    id: TradeId = field(default_factory=TradeId.generate)

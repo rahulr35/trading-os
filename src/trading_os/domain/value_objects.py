@@ -22,3 +22,12 @@ class EvidenceMetadata:
     @classmethod
     def create(cls) -> "EvidenceMetadata":
         return cls(created_at=utc_now())
+
+
+@dataclass(frozen=True, slots=True)
+class TradeId:
+    value: UUID
+
+    @classmethod
+    def generate(cls) -> "TradeId":
+        return cls(new_uuid())
