@@ -9,7 +9,7 @@ JsonDict = dict[str, Any]
 class DhanClient:
     """Thin client for the Dhan REST API."""
 
-    BASE_URL = "https://api.dhan.co/v2" # TODO(TD-005): Move to application configuration.
+    BASE_URL = "https://api.dhan.co/v2"  # TODO(TD-005): Move to application configuration.
 
     def __init__(self, access_token: str, timeout: int = 30) -> None:
         self._access_token = access_token
