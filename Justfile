@@ -12,6 +12,9 @@ lint:
 format:
     ruff format .
 
+fix:
+    ruff check --fix .
+
 check:
     ruff check .
     ruff format --check .
