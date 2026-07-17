@@ -114,3 +114,29 @@ The project currently targets a single provider. Introducing abstractions before
 **Trigger**
 
 Introduce provider abstractions when integrating the second market data provider or broker.
+
+-----------
+
+### TD-005
+
+**Title**
+
+Centralize infrastructure configuration
+
+**Status**
+
+Deferred
+
+**Context**
+
+Some infrastructure components currently use hardcoded configuration values (for example, API base URLs, request timeouts, and other provider-specific settings).
+
+As infrastructure integrations grow, configuration should be centralized under the project's configuration system to improve consistency, testability, and environment-specific deployments.
+
+**Reason for Deferral**
+
+The current MVP integrates with a single provider. Keeping a small number of hardcoded values reduces implementation complexity while the integration surface is still evolving.
+
+**Trigger**
+
+Refactor when multiple infrastructure components require configurable values or when supporting multiple environments (development, testing, production).
