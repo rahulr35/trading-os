@@ -25,17 +25,17 @@ class TradeImportService:
         page = 0
 
         while True:
-            records = self._client.get_trade_history(
+            trades = self._client.get_trade_history(
                 from_date=from_date,
                 to_date=to_date,
                 page=page,
             )
 
-            if not records:
+            if not trades:
                 break
 
-            for record in records:
-                execution = DhanTradeMapper.from_dict(record)
+            for trade in trades:
+                execution = DhanTradeMapper.from_dict(trade)
                 self._repository.save_execution(execution)
                 imported += 1
 

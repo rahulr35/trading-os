@@ -1,4 +1,4 @@
-from tests.persistence.test_trade_repositary import create_trade
+from tests.helpers.trade_factory import create_trade
 from trading_os.services.trade_analytics_service import (
     TradeAnalyticsService,
 )
