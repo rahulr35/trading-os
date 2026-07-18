@@ -13,7 +13,7 @@ def execution(quantity: int) -> TradeExecution:
         exchange_trade_id=str(quantity),
         instrument=Instrument(
             symbol=MarketSymbol("INFY"),
-            exchange=Exchange.NSE,
+            exchange=Exchange.NSE_EQ,
         ),
         side=TradeSide.BUY,
         quantity=quantity,

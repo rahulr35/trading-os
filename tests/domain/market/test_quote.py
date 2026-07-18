@@ -13,7 +13,7 @@ from trading_os.domain.market.quote import Quote
 def instrument() -> Instrument:
     return Instrument(
         symbol=MarketSymbol("INFY"),
-        exchange=Exchange.NSE,
+        exchange=Exchange.NSE_EQ,
     )
 
 

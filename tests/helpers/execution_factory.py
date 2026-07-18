@@ -14,7 +14,7 @@ def create_execution(symbol: str = "INFY") -> TradeExecution:
         exchange_trade_id="trade-1",
         instrument=Instrument(
             symbol=MarketSymbol(symbol),
-            exchange=Exchange.NSE,
+            exchange=Exchange.NSE_EQ,
         ),
         side=TradeSide.BUY,
         quantity=10,

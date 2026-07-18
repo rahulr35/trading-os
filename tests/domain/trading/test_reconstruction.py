@@ -23,7 +23,7 @@ def execution(
         exchange_trade_id=str(minutes),
         instrument=Instrument(
             symbol=MarketSymbol(symbol),
-            exchange=Exchange.NSE,
+            exchange=Exchange.NSE_EQ,
         ),
         side=side,
         quantity=quantity,

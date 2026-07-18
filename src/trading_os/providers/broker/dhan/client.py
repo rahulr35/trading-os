@@ -21,7 +21,7 @@ class DhanClient:
         return {
             "Accept": "application/json",
             "access-token": settings.dhan_access_token,
-            "client-id": settings.dhan_client_id
+            "client-id": settings.dhan_client_id,
         }
 
     def get_trade_history(

@@ -41,8 +41,10 @@ class DhanTradeMapper:
     @staticmethod
     def _exchange(value: str) -> Exchange:
         mapping = {
-            "NSE_EQ": Exchange.NSE,
-            "BSE_EQ": Exchange.BSE,
+            "NSE_EQ": Exchange.NSE_EQ,
+            "BSE_EQ": Exchange.BSE_EQ,
+            "NSE_FNO": Exchange.NSE_FNO,
+            "MCX": Exchange.MCX,
         }
 
         try:

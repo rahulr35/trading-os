@@ -9,7 +9,7 @@ from trading_os.domain.trading import TradeExecution, TradeSide
 def create_instrument() -> Instrument:
     return Instrument(
         symbol=MarketSymbol("INFY"),
-        exchange=Exchange.NSE,
+        exchange=Exchange.NSE_EQ,
     )
 
 

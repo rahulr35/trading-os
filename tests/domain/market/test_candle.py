@@ -13,7 +13,7 @@ from trading_os.domain.market.market_symbol import MarketSymbol
 def instrument() -> Instrument:
     return Instrument(
         symbol=MarketSymbol("INFY"),
-        exchange=Exchange.NSE,
+        exchange=Exchange.NSE_EQ,
     )
 
 

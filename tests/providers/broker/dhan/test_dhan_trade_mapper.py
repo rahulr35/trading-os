@@ -28,4 +28,4 @@ def test_maps_trade_execution() -> None:
     assert execution.price == 390.9
 
     assert execution.instrument.symbol.value == "TATAMOTORS"
-    assert execution.instrument.exchange is Exchange.NSE
+    assert execution.instrument.exchange is Exchange.NSE_EQ

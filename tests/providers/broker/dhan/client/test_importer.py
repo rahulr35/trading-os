@@ -17,7 +17,7 @@ def test_import_history() -> None:
         exchange_trade_id="3",
         instrument=Instrument(
             symbol=MarketSymbol("INFY"),
-            exchange=Exchange.NSE,
+            exchange=Exchange.NSE_EQ,
         ),
         side=TradeSide.BUY,
         quantity=10,
