@@ -21,6 +21,7 @@ class DhanClient:
         return {
             "Accept": "application/json",
             "access-token": settings.dhan_access_token,
+            "client-id": settings.dhan_client_id
         }
 
     def get_trade_history(
@@ -35,7 +36,11 @@ class DhanClient:
             timeout=self._timeout,
         )
 
-        response.raise_for_status()
+        # response.raise_for_status()
+        if not response.ok:
+            print(response.status_code)
+            print(response.text)
+            response.raise_for_status()
 
         data: list[JsonDict] = response.json()
 
