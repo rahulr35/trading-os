@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 from dataclasses import dataclass
 
 
@@ -13,5 +15,10 @@ class Settings:
     environment: str = "development"
     database: DatabaseSettings = DatabaseSettings()
 
+    dhan_access_token: str = os.environ.get("DHAN_ACCESS_TOKEN", "")
+
+
+# Explicitly load the .env file at the top of the settings file
+load_dotenv()
 
 settings = Settings()

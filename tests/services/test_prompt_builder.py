@@ -11,7 +11,7 @@ def test_build_prompt() -> None:
         },
         average_holding_minutes=18.5,
         most_traded_symbol="INFY",
-        total_quantity=345
+        total_quantity=345,
     )
 
     prompt = PromptBuilder.build(summary)

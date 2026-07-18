@@ -3,6 +3,8 @@ from typing import Any
 
 import requests
 
+from trading_os.config.settings import settings
+
 JsonDict = dict[str, Any]
 
 
@@ -11,15 +13,14 @@ class DhanClient:
 
     BASE_URL = "https://api.dhan.co/v2"  # TODO(TD-005): Move to application configuration.
 
-    def __init__(self, access_token: str, timeout: int = 30) -> None:
-        self._access_token = access_token
+    def __init__(self, timeout: int = 30) -> None:
         self._timeout = timeout
 
     @property
     def _headers(self) -> dict[str, str]:
         return {
             "Accept": "application/json",
-            "access-token": self._access_token,
+            "access-token": settings.dhan_access_token,
         }
 
     def get_trade_history(

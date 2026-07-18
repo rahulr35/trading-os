@@ -18,7 +18,7 @@ def test_analysis_calls_client() -> None:
         symbols={},
         average_holding_minutes=10,
         most_traded_symbol="INFY",
-        total_quantity=4576
+        total_quantity=4576,
     )
 
     result = service.analyse(summary)

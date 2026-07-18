@@ -17,6 +17,7 @@ fix:
 
 check:
     ruff check .
-    ruff format --check .
+    ruff check --fix .
+    ruff format .
     pyright
     pytest

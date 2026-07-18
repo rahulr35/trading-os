@@ -40,5 +40,7 @@ class TradeImportService:
                 imported += 1
 
             page += 1
-
+        # logger.info("Imported page %d (%d executions)",
+        #             page, len(trades),
+        #         )
         return imported

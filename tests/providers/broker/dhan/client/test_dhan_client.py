@@ -12,7 +12,7 @@ def test_get_trade_history(mock_get: Mock) -> None:
 
     mock_get.return_value = mock_response
 
-    client = DhanClient("token")
+    client = DhanClient()
 
     result = client.get_trade_history(
         from_date=date(2025, 1, 1),
