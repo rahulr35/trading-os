@@ -14,6 +14,8 @@ def test_summary_returns_basic_statistics() -> None:
     summary = TradeAnalyticsService.summary(trades)
 
     assert summary.total_trades == 3
+    assert summary.total_quantity == 30
+    assert summary.most_traded_symbol == "INFY"
     assert summary.symbols == {
         "INFY": 2,
         "TCS": 1,
