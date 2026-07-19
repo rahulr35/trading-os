@@ -21,6 +21,10 @@ class Trade:
     side: TradeSide
 
     quantity: int
+    """
+    Net position quantity represented by this reconstructed trade.
+    This is not the sum of execution quantities.
+    """
 
     entry_time: datetime
     exit_time: datetime
@@ -28,6 +32,9 @@ class Trade:
     executions: tuple[TradeExecution, ...]
 
     @classmethod
+    # TODO:
+    # Quantity should eventually be supplied by the position reconstruction
+    # engine rather than inferred from executions.
     def from_executions(
         cls,
         executions: list[TradeExecution],
@@ -42,7 +49,7 @@ class Trade:
             id=uuid4(),
             instrument=first.instrument,
             side=first.side,
-            quantity=sum(e.quantity for e in executions),
+            quantity=sum(execution.quantity for execution in executions),
             entry_time=first.executed_at,
             exit_time=last.executed_at,
             executions=tuple(executions),
