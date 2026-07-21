@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any
 
+from trading_os.common.clock import ensure_utc
 from trading_os.domain.market.exchange import Exchange
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
@@ -41,8 +42,10 @@ class DhanTradeMapper:
     @staticmethod
     def _exchange(value: str) -> Exchange:
         mapping = {
-            "NSE_EQ": Exchange.NSE,
-            "BSE_EQ": Exchange.BSE,
+            "NSE_EQ": Exchange.NSE_EQ,
+            "BSE_EQ": Exchange.BSE_EQ,
+            "NSE_FNO": Exchange.NSE_FNO,
+            "MCX": Exchange.MCX,
         }
 
         try:
@@ -52,4 +55,4 @@ class DhanTradeMapper:
 
     @staticmethod
     def _datetime(value: str) -> datetime:
-        return datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+        return ensure_utc(datetime.fromisoformat(value))

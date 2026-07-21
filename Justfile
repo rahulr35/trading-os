@@ -3,20 +3,28 @@ set shell := ["pwsh", "-NoProfile", "-Command"]
 run:
     python -m trading_os
 
-test:
-    pytest
+format:
+    ruff format .
+
 
 lint:
     ruff check .
 
-format:
-    ruff format .
 
 fix:
     ruff check --fix .
 
-check:
-    ruff check .
-    ruff format --check .
+
+typecheck:
     pyright
+
+
+test:
     pytest
+
+
+verify:
+    just format
+    just lint
+    just typecheck
+    just test

@@ -9,6 +9,7 @@ dependencies = [
     "sqlalchemy>=2.0",
     "uuid6>=2025.0.1",
     "requests>=2.32",
+    "dotenv>=0.9.9",
 ]
 
 [dependency-groups]

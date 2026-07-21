@@ -7,14 +7,14 @@ from trading_os.domain.trading.trade_execution import TradeExecution
 from trading_os.domain.trading.trade_side import TradeSide
 
 
-def create_execution(symbol: str = "INFY") -> TradeExecution:
+def create_execution() -> TradeExecution:
     return TradeExecution(
         order_id="order-1",
         exchange_order_id="exchange-order-1",
         exchange_trade_id="trade-1",
         instrument=Instrument(
-            symbol=MarketSymbol(symbol),
-            exchange=Exchange.NSE,
+            symbol=MarketSymbol("INFY"),
+            exchange=Exchange.NSE_EQ,
         ),
         side=TradeSide.BUY,
         quantity=10,

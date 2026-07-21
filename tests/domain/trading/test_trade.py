@@ -1,4 +1,5 @@
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 
 from trading_os.domain.market.exchange import Exchange
 from trading_os.domain.market.instrument import Instrument
@@ -13,7 +14,7 @@ def execution(quantity: int) -> TradeExecution:
         exchange_trade_id=str(quantity),
         instrument=Instrument(
             symbol=MarketSymbol("INFY"),
-            exchange=Exchange.NSE,
+            exchange=Exchange.NSE_EQ,
         ),
         side=TradeSide.BUY,
         quantity=quantity,
@@ -23,13 +24,17 @@ def execution(quantity: int) -> TradeExecution:
 
 
 def test_create_trade_from_executions() -> None:
-    trade = Trade.from_executions(
-        [
-            execution(10),
-            execution(20),
-        ]
+    entry = execution(quantity=10)
+
+    exit = replace(
+        entry,
+        side=TradeSide.SELL,
+        executed_at=entry.executed_at + timedelta(minutes=10),
     )
 
-    assert trade.quantity == 30
-    assert len(trade.executions) == 2
-    assert trade.instrument.symbol.value == "INFY"
+    trade = Trade.from_executions([entry, exit])
+
+    assert trade.quantity == 10
+    assert trade.entry_time == entry.executed_at
+    assert trade.exit_time == exit.executed_at
+    assert trade.executions == (entry, exit)

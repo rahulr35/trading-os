@@ -14,7 +14,7 @@ def test_maps_trade_execution() -> None:
         "customSymbol": "Tata Motors",
         "tradedQuantity": 1,
         "tradedPrice": 390.9,
-        "exchangeTime": "2022-12-30 10:00:46",
+        "exchangeTime": "2026-07-17T14:57:53",
     }
 
     execution = DhanTradeMapper.from_dict(payload)
@@ -26,6 +26,7 @@ def test_maps_trade_execution() -> None:
     assert execution.side is TradeSide.BUY
     assert execution.quantity == 1
     assert execution.price == 390.9
+    assert execution.executed_at.year == 2026
 
     assert execution.instrument.symbol.value == "TATAMOTORS"
-    assert execution.instrument.exchange is Exchange.NSE
+    assert execution.instrument.exchange is Exchange.NSE_EQ

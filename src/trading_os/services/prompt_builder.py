@@ -1,36 +1,35 @@
+from trading_os.domain.analytics.performance_summary import PerformanceSummary
 from trading_os.services.trade_analytics_service import TradingSummary
 
 
 class PromptBuilder:
-    """Builds prompts for trade analysis."""
-
     @staticmethod
     def build(
         summary: TradingSummary,
+        performance: PerformanceSummary,
     ) -> str:
         return f"""
-You are an experienced trading coach.
-
-Analyse the following trading statistics.
-
-Only use the supplied information.
-Do not invent facts.
-Do not speculate.
-
 Trading Summary
 
 Total Trades: {summary.total_trades}
+Total Quantity: {summary.total_quantity}
+Most Traded Symbol: {summary.most_traded_symbol}
+Average Holding Time: {summary.average_holding_minutes:.2f} minutes
 
-Average Holding Time:
-{summary.average_holding_minutes:.2f} minutes
+Performance
 
-Symbols Traded:
-{summary.symbols}
+Winning Trades: {performance.winning_trades}
+Losing Trades: {performance.losing_trades}
+Win Rate: {performance.win_rate:.2f}%
+Gross Profit: {performance.gross_profit:.2f}
+Gross Loss: {performance.gross_loss:.2f}
+Net Profit: {performance.net_profit:.2f}
 
-Provide:
+Please analyze this trader's behaviour.
 
-1. Overall assessment
-2. Behavioural observations
-3. Recurring mistakes
-4. Three concrete improvements
+Identify:
+- Strengths
+- Weaknesses
+- Risk management issues
+- Possible improvements
 """.strip()
