@@ -1,5 +1,3 @@
-
-
 from collections import defaultdict
 
 from trading_os.domain.market.instrument import Instrument
@@ -7,7 +5,6 @@ from trading_os.domain.trading.trade_execution import TradeExecution
 
 
 class ExecutionGrouper:
-
     @staticmethod
     def group_by_instrument(
         executions: list[TradeExecution],

@@ -23,3 +23,6 @@ def test_summary_returns_basic_statistics() -> None:
         "INFY": 2,
         "TCS": 1,
     }
+
+    assert summary.most_traded_symbol == "INFY"
+    # assert summary.average_holding_minutes == 20

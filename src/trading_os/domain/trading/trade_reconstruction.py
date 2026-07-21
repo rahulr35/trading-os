@@ -40,4 +40,4 @@ class TradeReconstructor:
             Trade.from_executions(current),
         )
 
-        return trades    
+        return trades
