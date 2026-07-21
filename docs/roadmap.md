@@ -1,78 +1,176 @@
 # Roadmap
 
-## Phase 1 — Trading Intelligence (MVP)
+This roadmap describes the planned evolution of Trading OS.
 
-Goal:
+The project is intentionally developed in small, vertical slices.
 
-Understand historical trades.
+Each milestone delivers a complete business capability while strengthening the architectural foundation for future work.
 
-### Milestones
+The roadmap is a planning document rather than a strict schedule.
 
-- Import Dhan trade history
-- Normalize broker data
-- Persist evidence
-- Reconstruct trade timeline
-- Trade analytics
-- LLM explanations
-
-Example:
-
-Why did I lose this trade?
+Priorities may evolve as the project matures.
 
 ---
 
-## Phase 2 — Market Intelligence
+# Guiding Principles
 
-Goal:
+Trading OS is built according to several long-term principles.
 
-Understand the market.
+* Evidence before intelligence.
+* Deterministic software before AI.
+* Small, complete vertical slices.
+* Architecture before optimization.
+* Simplicity before abstraction.
 
-### Milestones
-
-- Quotes
-- Candles
-- Historical market data
-- Supply & Demand
-- Indicators
-- Economic calendar
-- News
+Every milestone should preserve these principles.
 
 ---
 
-## Phase 3 — Decision Intelligence
+# Stage 1 — Trading Intelligence (Current Focus)
 
-Goal:
+**Objective**
 
-Combine market knowledge with trading history.
+Enable Trading OS to explain why a historical trade succeeded or failed.
 
-Capabilities:
+This stage establishes the deterministic foundation required for all future intelligence.
 
-- Trade recommendations
-- Confidence scoring
-- Historical comparisons
-- Risk analysis
+### Current Progress
+
+Completed:
+
+* Project architecture
+* Domain model
+* Evidence model
+* Persistence layer
+* Trade execution model
+* Trade reconstruction
+* Trading analytics
+* Performance analytics
+* Repository layer
+* LLM abstraction
+* Project documentation
+
+Remaining MVP work:
+
+* Trade explanation pipeline
+* Prompt builder refinement
+* LLM integration
+* End-to-end explanation workflow
+
+**MVP Success Criteria**
+
+Trading OS can reliably answer:
+
+> Why did I lose this trade?
 
 ---
 
-## Phase 4 — Assisted Execution
+# Stage 2 — Market Intelligence
 
-Goal:
+**Objective**
 
-Execute evidence-backed decisions.
+Provide market context for reconstructed trades.
 
-Capabilities:
+Planned capabilities include:
 
-- Paper trading
-- Live trading
-- Position monitoring
-- Continuous learning
+* Historical candles
+* Live quotes
+* Multi-timeframe analysis
+* Supply and Demand zones
+* Technical indicators
+* News integration
+* Economic events
+* Market session awareness
+
+Market intelligence provides additional evidence rather than replacing existing trading evidence.
 
 ---
 
-# Guiding Principle
+# Stage 3 — Decision Intelligence
 
-Each phase builds on the previous one.
+**Objective**
 
-Knowledge precedes intelligence.
+Combine trading history with market context to generate evidence-backed recommendations.
 
-Intelligence precedes execution.
+Planned capabilities include:
+
+* Historical setup comparison
+* Confidence scoring
+* Risk assessment
+* Pattern recognition
+* Strategy insights
+* Explainable recommendations
+
+Artificial intelligence reasons over deterministic facts produced by earlier stages.
+
+---
+
+# Stage 4 — Assisted Execution
+
+**Objective**
+
+Assist with trade execution while maintaining human control.
+
+Planned capabilities include:
+
+* Paper trading
+* Live broker integration
+* Order monitoring
+* Position monitoring
+* Risk controls
+* Continuous learning
+
+Trading OS remains an advisor.
+
+The trader always retains final authority.
+
+---
+
+# Architectural Evolution
+
+Several foundational improvements are planned as the platform grows.
+
+Examples include:
+
+* Position-based reconstruction
+* Richer Evidence relationships
+* Expanded Market domain
+* Knowledge graph
+* Multi-broker support
+* Additional persistence backends
+
+These improvements strengthen existing capabilities without changing the overall architecture.
+
+---
+
+# Documentation
+
+Documentation evolves alongside the architecture.
+
+Major architectural changes should update:
+
+* Vision
+* Architecture
+* Engineering Guidelines
+* Domain documentation
+
+The documentation should remain an accurate representation of the project.
+
+---
+
+# Success Philosophy
+
+The roadmap is intentionally incremental.
+
+Every completed milestone should leave Trading OS:
+
+* More deterministic.
+* More explainable.
+* Better documented.
+* Easier to extend.
+
+Each stage should provide immediate value while preparing the foundation for the next.
+
+The long-term vision remains unchanged:
+
+**Evidence → Knowledge → Intelligence → Decision**

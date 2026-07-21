@@ -1,0 +1,187 @@
+# Project Context
+
+This document provides high-level context for AI coding assistants working on Trading OS.
+
+It explains the purpose of the project, the current development stage, and the engineering mindset expected when contributing.
+
+---
+
+# Project Purpose
+
+Trading OS is an evidence-driven trading intelligence platform.
+
+Its objective is not to automate trading.
+
+Its objective is to help traders understand:
+
+* What happened?
+* Why did it happen?
+* How can they improve?
+* What evidence supports that conclusion?
+
+Artificial intelligence assists with explanations.
+
+Deterministic software establishes the facts.
+
+---
+
+# Current Development Stage
+
+Trading OS is currently in the MVP phase.
+
+The MVP objective is:
+
+> Explain why a historical trade succeeded or failed.
+
+Everything implemented should contribute toward this objective or strengthen the architectural foundation required to achieve it.
+
+---
+
+# Current Capabilities
+
+The current implementation includes:
+
+* Evidence model
+* Trade execution model
+* Trade reconstruction
+* Trading analytics
+* Performance analytics
+* Persistence layer
+* Repository pattern
+* Prompt generation
+* LLM abstraction
+
+Market intelligence and decision support will be implemented in later stages.
+
+---
+
+# Engineering Philosophy
+
+The project follows several fundamental principles.
+
+## Domain First
+
+Business rules belong in the Domain.
+
+Infrastructure supports the Domain.
+
+---
+
+## Deterministic Before AI
+
+Artificial intelligence never replaces deterministic business logic.
+
+The system first reconstructs facts.
+
+Only then does AI explain them.
+
+---
+
+## Evidence First
+
+Evidence is the source of truth.
+
+Knowledge is derived from evidence.
+
+Intelligence reasons over knowledge.
+
+The architecture intentionally flows in one direction.
+
+```text id="c2i1z5"
+Evidence
+    ↓
+
+Knowledge
+    ↓
+
+Intelligence
+```
+
+---
+
+# Current Constraints
+
+The MVP intentionally limits scope.
+
+Current assumptions include:
+
+* Long positions only
+* Completed trades only
+* Equal entry and exit quantities
+* Simplified reconstruction
+* No position reversals
+* No scaling
+
+Do not expand these capabilities unless explicitly requested.
+
+---
+
+# Working Style
+
+Prefer incremental progress.
+
+Each commit should deliver one business capability.
+
+Avoid broad refactoring.
+
+Preserve existing architecture.
+
+When improvements are identified but are outside the requested scope, document them as technical debt rather than implementing them immediately.
+
+---
+
+# Code Generation Expectations
+
+Generated code should:
+
+* Follow existing project conventions.
+* Respect dependency direction.
+* Include appropriate tests.
+* Pass Ruff.
+* Pass Pyright.
+* Pass pytest.
+
+Generated code should feel indistinguishable from handwritten code.
+
+---
+
+# Future Direction
+
+The architecture is intentionally designed to evolve.
+
+Planned future capabilities include:
+
+* Position reconstruction
+* Market intelligence
+* Supply and Demand analysis
+* Decision intelligence
+* Assisted execution
+
+These features should build upon the existing architecture rather than replacing it.
+
+---
+
+# AI Collaboration
+
+AI is treated as a collaborative software engineer.
+
+Before implementing a feature, AI should understand:
+
+* Why the feature exists.
+* Where it belongs.
+* Which architectural principles apply.
+* What future evolution has already been planned.
+
+When uncertain, preserving the architecture is more important than generating additional code.
+
+---
+
+# Success Criteria
+
+A successful AI contribution:
+
+* Solves the requested problem.
+* Preserves architectural integrity.
+* Includes appropriate tests.
+* Improves maintainability.
+* Leaves the project easier to understand than before.

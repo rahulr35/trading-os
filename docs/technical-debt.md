@@ -1,148 +1,204 @@
 # Technical Debt
 
-Technical debt records **intentional implementation compromises** made to improve delivery speed or maintain simplicity.
+This document tracks known technical debt within Trading OS.
 
-It is **not** a product backlog or feature wishlist. Product features belong in the roadmap.
+Technical debt represents intentional engineering trade-offs made to achieve the current milestone.
 
----
+Items are documented rather than hidden inside production code.
 
-## Domain
+The goal is not to eliminate all technical debt immediately.
 
-### TD-001
-
-**Title**
-
-Investigate immutable `Evidence.payload` representation
-
-**Status**
-
-Deferred
-
-**Context**
-
-`Evidence.payload` currently uses `dict[str, Any]`, allowing mutation even though the `Evidence` object itself is immutable.
-
-**Reason for Deferral**
-
-The flexibility of JSON payloads currently outweighs the need for deep immutability.
-
-**Possible Approaches**
-
-* `Mapping[str, Any]`
-* `MappingProxyType`
-* Immutable JSON wrapper
+The goal is to make future improvements visible, intentional, and prioritized.
 
 ---
 
-### TD-002
+# Guiding Principles
 
-**Title**
+Technical debt should:
 
-Migrate string enums to `StrEnum`
+* Be documented.
+* Have a clear reason.
+* Be independently actionable.
+* Preserve the current architecture.
 
-**Status**
-
-Deferred
-
-**Context**
-
-The project currently uses `class X(str, Enum)`. Newer Python versions provide `StrEnum`, which better expresses intent and improves consistency.
-
-**Reason for Deferral**
-
-This is a consistency improvement with no functional benefit for the MVP.
-
-**Target**
-
-Convert all domain enums to `StrEnum` in a single repository-wide refactoring.
+Features should never be blocked by unrelated refactoring.
 
 ---
 
-### TD-003
+# High Priority
 
-**Title**
-
-Consolidate domain validation helpers
+## Position-Based Reconstruction
 
 **Status**
 
-Deferred
+Deferred until after the MVP.
 
-**Context**
+**Current Implementation**
 
-The market domain currently performs relationship validation inline (for example, `high >= open` and `low <= close`). As additional domain objects are introduced, similar validation logic may be duplicated.
+Trades are reconstructed directly from broker executions.
 
-**Reason for Deferral**
+**Future Improvement**
 
-Only `Candle` currently requires these validations. Introducing abstractions now would be premature.
+Introduce Position reconstruction as the primary business entity.
 
-**Trigger**
+Benefits:
 
-Introduce reusable comparison validation helpers once duplication appears.
+* Scaling in
+* Scaling out
+* Partial exits
+* Position reversals
+* Multi-day positions
 
-**Potential Helpers**
-
-* `require_greater_or_equal()`
-* `require_less_or_equal()`
-* `require_before()`
-* `require_non_negative()`
+This is the highest-priority architectural improvement after the MVP.
 
 ---
 
-## Architecture
+## Trade Model Enrichment
 
-### TD-004
+The Trade model currently contains only the information required for the MVP.
 
-**Title**
+Future additions include:
 
-Introduce provider abstractions
+* Entry price
+* Exit price
+* Realized P&L
+* Fees
+* Holding duration
+* Risk metrics
 
-**Status**
+These values should be derived deterministically during reconstruction.
 
-Deferred
+---
 
-**Context**
+## Evidence Relationships
 
-The MVP will initially integrate with a single provider to maximize delivery speed.
+Evidence is currently stored independently.
 
-As additional market data providers or brokers are introduced (for example, Yahoo Finance, TradingView, or Zerodha), provider-specific implementations should be isolated behind common abstractions.
+Future work should allow explicit relationships between evidence items.
 
-**Reason for Deferral**
+Examples include:
 
-The project currently targets a single provider. Introducing abstractions before a second implementation would be premature.
+* Trade → Executions
+* Trade → Market candles
+* Trade → News
+* Trade → Screenshots
 
-**Trigger**
+This enables richer traceability and AI explanations.
 
-Introduce provider abstractions when integrating the second market data provider or broker.
+---
 
------------
+# Medium Priority
 
-### TD-005
+## Test Data Builders
 
-**Title**
+Current test factories satisfy the MVP but remain relatively simple.
 
-Centralize infrastructure configuration
+Future improvements include:
 
-**Status**
+* Fluent builders
+* Nested overrides
+* Better defaults
+* Reduced duplication
 
-Deferred
+The goal is to improve readability and scalability of the test suite.
 
-**Context**
+---
 
-Some infrastructure components currently use hardcoded configuration values (for example, API base URLs, request timeouts, and other provider-specific settings).
+## Immutable Evidence Payload
 
-As infrastructure integrations grow, configuration should be centralized under the project's configuration system to improve consistency, testability, and environment-specific deployments.
+Evidence payloads currently use mutable dictionaries.
 
-**Reason for Deferral**
+Future versions should introduce immutable payload representations to improve safety and predictability.
 
-The current MVP integrates with a single provider. Keeping a small number of hardcoded values reduces implementation complexity while the integration surface is still evolving.
+---
 
-**Trigger**
+## Repository Enhancements
 
-Refactor when multiple infrastructure components require configurable values or when supporting multiple environments (development, testing, production).
+Repository implementations currently support the MVP requirements.
 
------------------------
+Future enhancements may include:
 
-Optimize test database isolation
+* Filtering
+* Pagination
+* Batch operations
+* Optimized queries
 
-The current test suite recreates the schema before each test. This is simple and deterministic. Revisit transaction-based isolation if test execution time becomes a bottleneck.
+These improvements should remain infrastructure concerns.
+
+---
+
+## Prompt Versioning
+
+Prompt templates are currently maintained as application assets.
+
+Future versions should support explicit prompt versioning to improve reproducibility and experimentation.
+
+---
+
+# Low Priority
+
+## Multi-Broker Support
+
+The current implementation assumes a single broker workflow.
+
+Future work should introduce adapter-based broker integrations without affecting the Domain.
+
+---
+
+## Multiple Persistence Backends
+
+SQLite is sufficient for the MVP.
+
+Future versions may support additional storage backends while preserving repository interfaces.
+
+---
+
+## Advanced Analytics
+
+Additional analytics may include:
+
+* Expectancy
+* Maximum drawdown
+* Risk-adjusted returns
+* Position sizing metrics
+* Strategy performance
+
+These are intentionally deferred until the trading foundation is complete.
+
+---
+
+## Supply & Demand Configuration
+
+The stock universe builder currently uses fixed configuration values.
+
+Future work should introduce a configurable `UniverseConfig` object supporting:
+
+* Price range
+* Maximum stocks
+* Sorting
+* Selection criteria
+
+This improves flexibility without changing the overall architecture.
+
+---
+
+# Documentation
+
+Whenever technical debt is identified:
+
+* Prefer adding it here.
+* Avoid leaving long-lived TODO comments in production code.
+
+Documentation should remain the single source of truth for planned engineering improvements.
+
+---
+
+# Philosophy
+
+Technical debt is not failure.
+
+It is an intentional investment decision.
+
+Trading OS prioritizes delivering complete business capabilities while preserving a clear path for future architectural improvements.
+
+By documenting technical debt explicitly, the project remains transparent, maintainable, and easier to evolve over time.
