@@ -2,6 +2,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import timedelta
 
+from trading_os.domain.analytics.performance_summary import PerformanceSummary
 from trading_os.domain.trading.trade import Trade
 
 
@@ -60,4 +61,38 @@ class TradeAnalyticsService:
             most_traded_symbol=most_traded_symbol,
             total_quantity=total_quantity,
             average_holding_minutes=average_minutes,
+        )
+
+    @staticmethod
+    def performance(
+        trades: list[Trade],
+    ) -> PerformanceSummary:
+
+        pnls: list[float] = []
+
+        for trade in trades:
+            entry = trade.executions[0]
+            exit = trade.executions[-1]
+
+            pnl = (exit.price - entry.price) * trade.quantity
+
+            pnls.append(pnl)
+
+        winning = [pnl for pnl in pnls if pnl > 0]
+
+        losing = [pnl for pnl in pnls if pnl < 0]
+
+        gross_profit = sum(winning)
+
+        gross_loss = abs(sum(losing))
+
+        net_profit = gross_profit - gross_loss
+
+        return PerformanceSummary(
+            winning_trades=len(winning),
+            losing_trades=len(losing),
+            gross_profit=gross_profit,
+            gross_loss=gross_loss,
+            net_profit=net_profit,
+            win_rate=(len(winning) / len(trades) * 100 if trades else 0.0),
         )

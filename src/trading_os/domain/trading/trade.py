@@ -33,8 +33,9 @@ class Trade:
 
     @classmethod
     # TODO:
-    # Quantity should eventually be supplied by the position reconstruction
-    # engine rather than inferred from executions.
+    # Quantity is currently taken from the entry execution.
+    # Once position-based reconstruction is implemented,
+    # the reconstructed position should provide the trade quantity.
     def from_executions(
         cls,
         executions: list[TradeExecution],
@@ -42,15 +43,15 @@ class Trade:
         if not executions:
             raise ValueError("Trade requires at least one execution.")
 
-        first = executions[0]
-        last = executions[-1]
+        entry = executions[0]
+        exit = executions[-1]
 
         return cls(
             id=uuid4(),
-            instrument=first.instrument,
-            side=first.side,
-            quantity=sum(execution.quantity for execution in executions),
-            entry_time=first.executed_at,
-            exit_time=last.executed_at,
+            instrument=entry.instrument,
+            side=entry.side,
+            quantity=entry.quantity,
+            entry_time=entry.executed_at,
+            exit_time=exit.executed_at,
             executions=tuple(executions),
         )
