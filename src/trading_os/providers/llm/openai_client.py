@@ -14,7 +14,6 @@ Example:
 """
 
 import os
-from typing import Any
 
 from trading_os.services.llm_client import LLMClient
 
