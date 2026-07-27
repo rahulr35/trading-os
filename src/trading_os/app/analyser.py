@@ -1,0 +1,190 @@
+from dataclasses import dataclass
+from datetime import date
+from uuid import UUID
+
+from trading_os.domain.analytics.performance_summary import PerformanceSummary
+from trading_os.domain.trading.trade import Trade
+from trading_os.persistence.trade_repository import TradeRepository
+from trading_os.providers.broker.dhan.client import DhanClient
+from trading_os.services.llm_analysis_service import LLMAnalysisService
+from trading_os.services.llm_client import LLMClient
+from trading_os.services.trade_analytics_service import (
+    TradeAnalyticsService,
+    TradingSummary,
+)
+from trading_os.services.trade_explanation_service import TradeExplanationService
+from trading_os.services.trade_import_service import TradeImportService
+from trading_os.services.trade_reconstruction_service import TradeReconstructionService
+
+
+@dataclass(frozen=True)
+class TradeAnalysisResult:
+    """Complete analysis of all trades."""
+
+    summary: TradingSummary
+    performance: PerformanceSummary
+    overall_analysis: str
+    trades: list[Trade]
+
+
+@dataclass(frozen=True)
+class IndividualTradeResult:
+    """Analysis of a specific trade."""
+
+    trade: Trade
+    explanation: str
+    pnl: float
+
+
+class TradingAnalyser:
+    """
+    Application orchestrator for the Trading OS.
+
+    Coordinates all services to provide high-level trading analysis workflows:
+    - Import trades from broker
+    - Reconstruct trades from executions
+    - Calculate analytics
+    - Generate AI explanations
+    """
+
+    def __init__(
+        self,
+        repository: TradeRepository,
+        llm_client: LLMClient,
+        broker_client: DhanClient | None = None,
+    ) -> None:
+        self._repository = repository
+        self._broker_client = broker_client
+        self._reconstruction_service = TradeReconstructionService()
+        self._analytics_service = TradeAnalyticsService()
+        self._llm_analysis_service = LLMAnalysisService(llm_client)
+        self._trade_explanation_service = TradeExplanationService(llm_client)
+
+    def import_trades(
+        self,
+        from_date: date,
+        to_date: date,
+    ) -> int:
+        """
+        Import trade history from broker.
+
+        Args:
+            from_date: Start date for import
+            to_date: End date for import
+
+        Returns:
+            Number of executions imported
+
+        Raises:
+            ValueError: If broker client is not configured
+        """
+        if self._broker_client is None:
+            raise ValueError("Broker client not configured")
+
+        import_service = TradeImportService(
+            client=self._broker_client,
+            repository=self._repository,
+        )
+
+        return import_service.import_trade_history(
+            from_date=from_date,
+            to_date=to_date,
+        )
+
+    def analyze_all_trades(self) -> TradeAnalysisResult:
+        """
+        Analyze all trades in the database.
+
+        Workflow:
+        1. Load executions from database
+        2. Reconstruct trades
+        3. Calculate analytics
+        4. Generate LLM analysis
+
+        Returns:
+            Complete analysis with summary, performance, and AI insights
+        """
+        executions = self._repository.list_executions()
+
+        trades = self._reconstruction_service.reconstruct(executions)
+
+        summary = self._analytics_service.summary(trades)
+        performance = self._analytics_service.performance(trades)
+
+        overall_analysis = self._llm_analysis_service.analyse(summary, performance)
+
+        return TradeAnalysisResult(
+            summary=summary,
+            performance=performance,
+            overall_analysis=overall_analysis,
+            trades=trades,
+        )
+
+    def explain_trade(self, trade_id: UUID) -> IndividualTradeResult | None:
+        """
+        Explain a specific trade by ID.
+
+        Args:
+            trade_id: UUID of the trade to explain
+
+        Returns:
+            Trade analysis with explanation, or None if trade not found
+        """
+        executions = self._repository.list_executions()
+        trades = self._reconstruction_service.reconstruct(executions)
+
+        trade = next((t for t in trades if t.id == trade_id), None)
+
+        if trade is None:
+            return None
+
+        explanation = self._trade_explanation_service.explain_trade(trade)
+
+        entry_execution = trade.executions[0]
+        exit_execution = trade.executions[-1]
+        pnl = (exit_execution.price - entry_execution.price) * trade.quantity
+
+        return IndividualTradeResult(
+            trade=trade,
+            explanation=explanation,
+            pnl=pnl,
+        )
+
+    def explain_all_trades(self) -> list[IndividualTradeResult]:
+        """
+        Generate explanations for all reconstructed trades.
+
+        Returns:
+            List of trade analyses with explanations
+        """
+        executions = self._repository.list_executions()
+        trades = self._reconstruction_service.reconstruct(executions)
+
+        results: list[IndividualTradeResult] = []
+
+        for trade in trades:
+            explanation = self._trade_explanation_service.explain_trade(trade)
+
+            entry_execution = trade.executions[0]
+            exit_execution = trade.executions[-1]
+            pnl = (exit_execution.price - entry_execution.price) * trade.quantity
+
+            results.append(
+                IndividualTradeResult(
+                    trade=trade,
+                    explanation=explanation,
+                    pnl=pnl,
+                )
+            )
+
+        return results
+
+    def get_trades(self) -> list[Trade]:
+        """
+        Get all reconstructed trades.
+
+        Returns:
+            List of all trades
+        """
+        executions = self._repository.list_executions()
+        return self._reconstruction_service.reconstruct(executions)

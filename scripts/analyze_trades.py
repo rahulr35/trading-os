@@ -16,7 +16,7 @@ def main():
     performance = TradeAnalyticsService.performance(trades)
 
     prompt = PromptBuilder.build(summary, performance)
-    analysis = FakeLLMClient().analyze(prompt)
+    analysis = FakeLLMClient().generate(prompt)
 
     print("=" * 80)
     print("Trading OS Analysis")

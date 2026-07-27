@@ -2,7 +2,7 @@ from trading_os.services.llm_client import LLMClient
 
 
 class FakeLLMClient(LLMClient):
-    def analyze(
+    def generate(
         self,
         prompt: str,
     ) -> str:

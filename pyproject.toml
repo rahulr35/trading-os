@@ -12,6 +12,9 @@ dependencies = [
     "dotenv>=0.9.9",
 ]
 
+[project.scripts]
+trading-os = "trading_os.cli.main:run"
+
 [dependency-groups]
 dev = [
     "pytest",
