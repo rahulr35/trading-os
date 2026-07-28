@@ -1,10 +1,10 @@
 from pytest import CaptureFixture
 
-from trading_os.cli.main import run
+from trading_os.cli.main import cmd_health
 
 
 def test_application_starts(capsys: CaptureFixture[str]) -> None:
-    run()
+    cmd_health()
 
     captured = capsys.readouterr()
 
