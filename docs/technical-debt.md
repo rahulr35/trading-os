@@ -25,13 +25,50 @@ Features should never be blocked by unrelated refactoring.
 
 ---
 
+# Recently Completed
+
+## LLM Provider Integration and Provider Testing
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Gemini provider support is now implemented with the maintained `google-genai` SDK.
+* Provider selection is covered by unit tests for the fallback ordering: Gemini → OpenAI → FakeLLMClient.
+* Live-provider integration tests are present but guarded so they skip gracefully when credentials or runtime services are unavailable.
+
+**Outcome**
+
+The project now has a more resilient LLM provider layer and better regression coverage for provider selection.
+
+---
+
+## Deterministic Trade IDs
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Trade IDs are now generated deterministically from the underlying execution set.
+* A regression test locks this behavior in so trade reconstruction remains consistent across commands.
+
+**Outcome**
+
+This removes the trade-ID mismatch between list-trades and explain-trade and makes downstream analysis more reliable.
+
+---
+
 # High Priority
 
 ## Position-Based Reconstruction
 
 **Status**
 
-Deferred until after the MVP.
+Next recommended architectural focus after the current LLM and reconstruction hardening work.
 
 **Current Implementation**
 
