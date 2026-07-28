@@ -2,7 +2,7 @@
 Google Gemini LLM client for Trading OS.
 
 To use this client:
-1. Install the Google Generative AI package: uv add google-generativeai
+1. Install the Google GenAI package: uv add google-genai
 2. Set your API key in .env: GEMINI_API_KEY=your-key-here
 3. Use GeminiClient instead of FakeLLMClient in your code
 
@@ -13,10 +13,11 @@ Example:
     analyser = TradingAnalyser(repository=repository, llm_client=client)
 """
 
-from typing import override
 import os
+from typing import override
 
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 from trading_os.services.llm_client import LLMClient
 
@@ -26,7 +27,7 @@ class GeminiClient(LLMClient):
     LLM client backed by Google's Gemini API.
 
     Requires:
-        - google-generativeai package: uv add google-generativeai
+        - google-genai package: uv add google-genai
         - GEMINI_API_KEY environment variable
     """
 
@@ -51,10 +52,8 @@ class GeminiClient(LLMClient):
                 "Add it to your .env file."
             )
 
-        # genai's runtime surface isn't fully described by type stubs used by Pyright.
-        # Use explicit type-ignore comments where necessary to satisfy static checks.
-        genai.configure(api_key=api_key)  # type: ignore[attr-defined]
-        self._model = genai.GenerativeModel(model)  # type: ignore[attr-defined]
+        self._client = genai.Client(api_key=api_key)
+        self._model = model
         self._temperature = temperature
         self._max_tokens = max_tokens
 
@@ -70,18 +69,16 @@ class GeminiClient(LLMClient):
             The generated text response
         """
         try:
-            # types.GenerationConfig may not be visible to static type checkers; ignore attr-defined
-            generation_config = genai.types.GenerationConfig(  # type: ignore[attr-defined]
-                temperature=self._temperature,
-                max_output_tokens=self._max_tokens,
+            response = self._client.models.generate_content(
+                model=self._model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=self._temperature,
+                    max_output_tokens=self._max_tokens,
+                ),
             )
 
-            response = self._model.generate_content(
-                prompt,
-                generation_config=generation_config,
-            )
-
-            content = response.text
+            content = getattr(response, "text", None)
             return content.strip() if content else ""
 
         except Exception as e:

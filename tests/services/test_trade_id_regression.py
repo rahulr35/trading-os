@@ -1,5 +1,5 @@
 from datetime import UTC, datetime
-from trading_os.domain.trading import Trade, TradeExecution, TradeSide, Trade
+from trading_os.domain.trading import Trade, TradeExecution, TradeSide
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
 from trading_os.domain.market.exchange import Exchange

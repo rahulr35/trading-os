@@ -1,4 +1,3 @@
-import os
 from trading_os.cli.main import create_llm_client
 
 

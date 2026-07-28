@@ -59,7 +59,7 @@ The system supports multiple LLM providers with the following priority:
 2. **OpenAI** (when OPENAI_API_KEY is set)  
 3. **FakeLLMClient** (fallback for testing and development)
 
-The Gemini client uses google-generativeai package and supports:
+The Gemini client uses the google-genai package and supports:
 - Model: gemini-2.0-flash (configurable via GEMINI_MODEL)
 - Temperature: 0.7 (default, configurable)
 - Max tokens: 2000 (default, configurable)
