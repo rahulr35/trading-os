@@ -51,8 +51,10 @@ class GeminiClient(LLMClient):
                 "Add it to your .env file."
             )
 
-        genai.configure(api_key=api_key)
-        self._model = genai.GenerativeModel(model)
+        # genai's runtime surface isn't fully described by type stubs used by Pyright.
+        # Use explicit type-ignore comments where necessary to satisfy static checks.
+        genai.configure(api_key=api_key)  # type: ignore[attr-defined]
+        self._model = genai.GenerativeModel(model)  # type: ignore[attr-defined]
         self._temperature = temperature
         self._max_tokens = max_tokens
 
@@ -68,7 +70,8 @@ class GeminiClient(LLMClient):
             The generated text response
         """
         try:
-            generation_config = genai.types.GenerationConfig(
+            # types.GenerationConfig may not be visible to static type checkers; ignore attr-defined
+            generation_config = genai.types.GenerationConfig(  # type: ignore[attr-defined]
                 temperature=self._temperature,
                 max_output_tokens=self._max_tokens,
             )

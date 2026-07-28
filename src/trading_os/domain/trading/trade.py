@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from uuid import UUID, uuid4, uuid5
-import hashlib
+from uuid import UUID, uuid5
 
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.trading.trade_execution import TradeExecution
