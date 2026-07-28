@@ -13,7 +13,12 @@ from trading_os.services.llm_client import LLMClient
 
 
 def create_llm_client() -> LLMClient:
-    """Use OpenAI when an API key is configured, otherwise fall back to the fake client."""
+    """Use Gemini when API key is configured, otherwise fall back to OpenAI, then fake client."""
+    if os.environ.get("GEMINI_API_KEY"):
+        from trading_os.providers.llm.gemini_client import GeminiClient
+
+        return GeminiClient(model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"))
+
     if os.environ.get("OPENAI_API_KEY"):
         from trading_os.providers.llm.openai_client import OpenAIClient
 

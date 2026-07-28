@@ -49,9 +49,20 @@ The current implementation includes:
 * Persistence layer
 * Repository pattern
 * Prompt generation
-* LLM abstraction
+* LLM abstraction with Gemini and OpenAI providers
+* Fake LLM client for testing
+* Deterministic trade ID generation using UUID5
+## LLM Integration Details
 
-Market intelligence and decision support will be implemented in later stages.
+The system supports multiple LLM providers with the following priority:
+1. **Gemini** (when GEMINI_API_KEY is set)
+2. **OpenAI** (when OPENAI_API_KEY is set)  
+3. **FakeLLMClient** (fallback for testing and development)
+
+The Gemini client uses google-generativeai package and supports:
+- Model: gemini-2.0-flash (configurable via GEMINI_MODEL)
+- Temperature: 0.7 (default, configurable)
+- Max tokens: 2000 (default, configurable)
 
 ---
 
@@ -185,3 +196,14 @@ A successful AI contribution:
 * Includes appropriate tests.
 * Improves maintainability.
 * Leaves the project easier to understand than before.
+
+---
+
+# Recent Improvements
+
+**Trade ID Determinism Fix (July 2027):**
+- Fixed critical bug where explain-trade couldn't find trades shown in list-trades
+- Replaced uuid4() with uuid5() for deterministic trade ID generation
+- Trade IDs now based on sorted execution ID strings for consistency
+- Modified explain_trade() to use get_trades() instead of fresh reconstruction
+- Ensured same executions always produce identical trade IDs

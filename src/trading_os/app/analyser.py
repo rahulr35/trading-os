@@ -130,8 +130,7 @@ class TradingAnalyser:
         Returns:
             Trade analysis with explanation, or None if trade not found
         """
-        executions = self._repository.list_executions()
-        trades = self._reconstruction_service.reconstruct(executions)
+        trades = self.get_trades()
 
         trade = next((t for t in trades if t.id == trade_id), None)
 
