@@ -62,6 +62,25 @@ This removes the trade-ID mismatch between list-trades and explain-trade and mak
 
 ---
 
+## Position-Based Reconstruction
+
+**Status**
+
+In progress.
+
+**Progress**
+
+* Added an initial position-based reconstruction path that tracks net position changes across buys and sells.
+* Partial exits now produce completed trades for the closed portion while leaving the remainder open.
+* Reopening a position after a full close is now treated as a new position.
+* Regression tests cover partial exits and reopen behaviour.
+
+**Outcome**
+
+The reconstruction layer is now more realistic for common trading sequences while remaining deterministic and testable.
+
+---
+
 # High Priority
 
 ## Position-Based Reconstruction
