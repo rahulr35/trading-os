@@ -8,13 +8,13 @@
 
 ## Executive Summary
 
-Trading OS is an evidence-driven trading intelligence platform in active MVP development. The codebase is well-architected with **80 passing tests** (73 core + 7 new re-verification tests), clean code quality (Ruff and Pyright both pass with zero errors), and comprehensive documentation. The project follows Clean Architecture principles with deterministic-first design.
+Trading OS is an evidence-driven trading intelligence platform in active MVP development. The codebase is well-architected with **81 passing tests** (73 core + 8 new), clean code quality (Ruff and Pyright both pass with zero errors), and comprehensive documentation. The project follows Clean Architecture principles with deterministic-first design.
 
 The original assessment (July 26) identified several "not started" and "partially complete" items. Substantial development since that date has **fully implemented the end-to-end trade explanation workflow**: Import → Reconstruct → Analyze → Explain. The MVP objective — *"Explain why a historical trade succeeded or failed"* — is now functionally complete and verified end-to-end.
 
 **MVP Status:** ✅ Complete
 **Primary Enhancement:** Trade re-verification service added to confirm reconstruction determinism
-**Code Health:** Excellent (80 tests passing, 0 Ruff errors, 0 Pyright errors)
+**Code Health:** Excellent (81 tests passing, 0 Ruff errors, 0 Pyright errors)
 **Technical Debt:** Well-documented and intentional
 
 ---
@@ -82,7 +82,7 @@ The original assessment (July 26) identified several "not started" and "partiall
    - Produces `ReverificationReport` with per-trade `TradeVerificationResult`
 
 10. **Testing Infrastructure (100%)**
-    - 80 passing tests (73 core + 7 re-verification), 2 skipped (require live API keys)
+    - 81 passing tests (73 core + 8 new), 2 skipped (require live API keys)
     - Test helpers and factories
     - Integration tests (database, evidence repository)
     - Unit tests for all services, domain, and CLI provider selection
@@ -98,7 +98,7 @@ The original assessment (July 26) identified several "not started" and "partiall
 | System generates AI explanation for any trade | ✅ `explain-trade` CLI command |
 | Explanation references specific evidence | ✅ Prompt includes execution evidence |
 | Explanation answers "Why did I lose/win?" | ✅ Prompt asks targeted questions |
-| All tests passing (>= 54 tests) | ✅ 80 passed, 2 skipped |
+| All tests passing (>= 54 tests) | ✅ 81 passed, 2 skipped |
 | Passes quality gates (ruff, pyright, pytest) | ✅ All pass |
 | Documentation updated | ✅ See updated docs below |
 
@@ -117,7 +117,7 @@ The original assessment (July 26) identified several "not started" and "partiall
 
 2. **Code Quality**
    - Type-safe: Pyright strict mode, **0 errors**
-   - Well-tested: **80 passing tests**
+   - Well-tested: **81 passing tests**
    - Documented domain concepts
    - Consistent coding style (Ruff, 100-char line length)
 
@@ -222,10 +222,10 @@ All milestones (1.1 through 1.5) have been completed:
 - `TradingAnalyser` in `app/analyser.py` with full orchestration.
 
 ### 4. ✅ Build CLI Commands (DONE)
-- All 5 CLI commands implemented and tested.
+- All 6 CLI commands implemented and tested (health, import-trades, analyze-trades, explain-trade, list-trades, reverify-trades).
 
 ### 5. ✅ End-to-End Testing (DONE)
-- Verified with FakeLLMClient (73+ tests pass).
+- Verified with FakeLLMClient (81 tests pass, 2 skipped).
 - Verified end-to-end pipeline manually (2 trades, 3 pipeline stages).
 - Live LLM tests guarded by `skipif` for API key availability.
 
@@ -265,7 +265,7 @@ All milestones (1.1 through 1.5) have been completed:
 
 ### Low Risk
 - Architecture is solid
-- Test coverage is good (80 tests)
+- Test coverage is good (81 tests)
 - Documentation is comprehensive
 - Code quality is high (0 lint/type errors)
 
@@ -335,7 +335,7 @@ All milestones (1.1 through 1.5) have been completed:
 
 ## Conclusion
 
-Trading OS is a well-architected project with a solid foundation. The MVP — explaining why a historical trade succeeded or failed — is **functionally complete and verified end-to-end**. The codebase is clean (0 Ruff/Pyright errors), well-tested (80 passing tests), and properly documented.
+Trading OS is a well-architected project with a solid foundation. The MVP — explaining why a historical trade succeeded or failed — is **functionally complete and verified end-to-end**. The codebase is clean (0 Ruff/Pyright errors), well-tested (81 passing tests), and properly documented.
 
 Since the original assessment, the following major milestones were achieved:
 - Full `TradingAnalyser` application orchestrator implemented
@@ -366,7 +366,7 @@ trading-os/
 │   │   ├── analyser.py       ✅ (fully implemented - TradingAnalyser)
 │   │   └── bootstrap.py      ✅
 │   ├── cli/
-│   │   └── main.py           ✅ (5 commands: health, import-trades, analyze-trades, explain-trade, list-trades)
+│   │   └── main.py           ✅ (6 commands: health, import-trades, analyze-trades, explain-trade, list-trades, reverify-trades)
 │   ├── common/
 │   │   ├── clock.py          ✅
 │   │   └── ids.py            ✅
@@ -417,7 +417,7 @@ trading-os/
 │       ├── trade_import_service.py ✅
 │       ├── trade_reconstruction_service.py ✅
 │       └── trade_reverification_service.py ✅ (NEW - verification service)
-├── tests/                    ✅ (80 tests passing, 2 skipped)
+├── tests/                    ✅ (81 tests passing, 2 skipped)
 ├── scripts/                  ✅ (verification, debug, and import scripts)
 └── docs/                     ✅ (comprehensive documentation)
 ```
