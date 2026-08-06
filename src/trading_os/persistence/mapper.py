@@ -10,7 +10,6 @@ from trading_os.domain.trading.trade_execution import TradeExecution
 from trading_os.domain.trading.trade_side import TradeSide
 from trading_os.domain.value_objects import EvidenceId, EvidenceMetadata, TradeId
 
-# from datetime import UTC
 from trading_os.persistence.models import EvidenceRecord, TradeExecutionModel, TradeModel
 from trading_os.common.clock import ensure_utc
 
@@ -120,8 +119,3 @@ class TradeMapper:
             exit_time=ensure_utc(model.exit_time),
             executions=(),
         )
-
-
-# TODO:
-# Persist execution relationships once trade reconstruction
-# becomes position-based.

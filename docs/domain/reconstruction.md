@@ -84,11 +84,11 @@ The current implementation now uses an initial position-based reconstruction pat
 Current assumptions:
 
 * Long positions only
-* Completed trades only
-* Equal entry and exit quantities
-* No scaling
-* Partial exits supported as completed closed-volume segments
-* Reopen/reversal handling limited to a later new position after a full close
+* Completed trades only (no open positions at end of history)
+* No position reversals
+* Scaling in/out supported (multiple buys before a sell produce one trade)
+* Partial exits supported (sell partially closes, remainder stays open)
+* Reopen after full close treated as a new position
 
 These constraints reduce implementation complexity while establishing the architecture required for future evolution.
 

@@ -1,27 +1,25 @@
 set shell := ["pwsh", "-NoProfile", "-Command"]
 
+# Use the project virtual environment for all tools.
+venv := ".venv\\Scripts"
+
 run:
-    python -m trading_os
+    {{venv}}\\python -m trading_os
 
 format:
-    ruff format .
-
+    {{venv}}\\ruff format .
 
 lint:
-    ruff check .
-
+    {{venv}}\\ruff check .
 
 fix:
-    ruff check --fix .
-
+    {{venv}}\\ruff check --fix .
 
 typecheck:
-    pyright
-
+    {{venv}}\\pyright
 
 test:
-    pytest
-
+    {{venv}}\\python -m pytest
 
 verify:
     just format

@@ -5,7 +5,9 @@ from trading_os.domain.market.market_symbol import MarketSymbol
 from trading_os.domain.market.exchange import Exchange
 
 
-def create_execution(quantity: int, price: float, executed_at: datetime, side: TradeSide) -> TradeExecution:
+def create_execution(
+    quantity: int, price: float, executed_at: datetime, side: TradeSide
+) -> TradeExecution:
     return TradeExecution(
         order_id="order-1",
         exchange_order_id="ex-1",

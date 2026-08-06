@@ -55,11 +55,19 @@ def test_reconstructs_partial_exit_as_a_completed_position_and_keeps_the_remaind
 
 def test_reconstructs_reopen_as_a_new_position_after_a_full_close() -> None:
     first_entry = create_execution(100, datetime(2026, 7, 28, 9, 0, 0, tzinfo=UTC), TradeSide.BUY)
-    first_exit = create_execution(100, first_entry.executed_at + timedelta(minutes=5), TradeSide.SELL)
-    second_entry = create_execution(100, first_exit.executed_at + timedelta(minutes=5), TradeSide.BUY)
-    second_exit = create_execution(100, second_entry.executed_at + timedelta(minutes=10), TradeSide.SELL)
+    first_exit = create_execution(
+        100, first_entry.executed_at + timedelta(minutes=5), TradeSide.SELL
+    )
+    second_entry = create_execution(
+        100, first_exit.executed_at + timedelta(minutes=5), TradeSide.BUY
+    )
+    second_exit = create_execution(
+        100, second_entry.executed_at + timedelta(minutes=10), TradeSide.SELL
+    )
 
-    positions = PositionReconstructor.reconstruct([first_entry, first_exit, second_entry, second_exit])
+    positions = PositionReconstructor.reconstruct(
+        [first_entry, first_exit, second_entry, second_exit]
+    )
 
     assert len(positions) == 2
     assert [position.quantity for position in positions] == [100, 100]

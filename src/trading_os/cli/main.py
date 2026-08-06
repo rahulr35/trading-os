@@ -214,9 +214,11 @@ def cmd_list_trades() -> None:
         pnl = (exit_exec.price - entry.price) * trade.quantity
         outcome = "WIN" if pnl > 0 else "LOSS"
 
-        print(f"{i:3}. {trade.instrument.symbol.value:30} | "
-              f"{trade.side.value:4} {trade.quantity:4} | "
-              f"P&L: {pnl:10.2f} | {outcome}")
+        print(
+            f"{i:3}. {trade.instrument.symbol.value:30} | "
+            f"{trade.side.value:4} {trade.quantity:4} | "
+            f"P&L: {pnl:10.2f} | {outcome}"
+        )
 
     if len(trades) > 20:
         print(f"\n... and {len(trades) - 20} more trades")

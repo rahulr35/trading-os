@@ -28,11 +28,7 @@ class TradeExplanationService:
         prompt = PromptBuilder.build_trade_explanation(trade)
         return self._client.generate(prompt)
 
-    def explain_trade_by_id(
-        self,
-        trade_id: UUID,
-        trades: list[Trade]
-    ) -> str | None:
+    def explain_trade_by_id(self, trade_id: UUID, trades: list[Trade]) -> str | None:
         """
         Find a trade by ID and explain it.
 

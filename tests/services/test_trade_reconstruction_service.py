@@ -77,4 +77,7 @@ def test_reconstructs_partial_exit_and_later_close() -> None:
 
     assert len(trades) == 2
     assert [trade.quantity for trade in trades] == [40, 60]
-    assert [trade.exit_time for trade in trades] == [partial_exit.executed_at, later_close.executed_at]
+    assert [trade.exit_time for trade in trades] == [
+        partial_exit.executed_at,
+        later_close.executed_at,
+    ]

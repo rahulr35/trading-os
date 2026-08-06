@@ -9,19 +9,11 @@ class TradeReconstructionService:
 
     Algorithm:
         1. Group executions by instrument
-        2. For each instrument, match buy/sell pairs by quantity
-        3. Match chronologically (first buy with first sell of matching quantity)
-        4. Create trades from matched pairs
-
-    Current limitations:
-        - Only handles simple round-trip trades (1 buy + 1 sell)
-        - Does not support scaling in/out
-        - Does not handle position-based reconstruction
-
-    Future enhancements:
-        - Support scaling in/out
-        - Position-based reconstruction
-        - Handle partial fills
+        2. For each instrument, delegate to PositionReconstructor
+        3. PositionReconstructor tracks net position changes across
+           buys and sells, supporting scaling, partial exits, and
+           reopen after full close
+        4. Each closed position is projected into a Trade
     """
 
     def reconstruct(

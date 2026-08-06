@@ -59,11 +59,19 @@ class Trade:
 
             max_quantity = max(max_quantity, running_quantity)
 
-        buy_executions = [execution for execution in ordered_executions if execution.side == TradeSide.BUY]
-        sell_executions = [execution for execution in ordered_executions if execution.side == TradeSide.SELL]
+        buy_executions = [
+            execution for execution in ordered_executions if execution.side == TradeSide.BUY
+        ]
+        sell_executions = [
+            execution for execution in ordered_executions if execution.side == TradeSide.SELL
+        ]
 
         entry_time = buy_executions[0].executed_at if buy_executions else entry.executed_at
-        exit_time = sell_executions[-1].executed_at if sell_executions else ordered_executions[-1].executed_at
+        exit_time = (
+            sell_executions[-1].executed_at
+            if sell_executions
+            else ordered_executions[-1].executed_at
+        )
 
         # Generate a deterministic ID based on the sorted execution IDs
         # This ensures that the same set of executions always produces the same trade ID
@@ -71,7 +79,13 @@ class Trade:
         combined_id = "|".join(execution_id_strings)
         trade_id = uuid5(TRADE_NAMESPACE, combined_id)
 
-        quantity = max_quantity if max_quantity > 0 else abs(running_quantity) if running_quantity != 0 else entry.quantity
+        quantity = (
+            max_quantity
+            if max_quantity > 0
+            else abs(running_quantity)
+            if running_quantity != 0
+            else entry.quantity
+        )
 
         return cls(
             id=trade_id,
@@ -85,7 +99,9 @@ class Trade:
 
     @classmethod
     def from_position(cls, position: "Position") -> "Trade":
-        execution_id_strings = sorted([str(execution.id.value) for execution in position.executions])
+        execution_id_strings = sorted(
+            [str(execution.id.value) for execution in position.executions]
+        )
         combined_id = "|".join(execution_id_strings)
         trade_id = uuid5(TRADE_NAMESPACE, combined_id)
 

@@ -44,15 +44,12 @@ class OpenAIClient(LLMClient):
         try:
             from openai import OpenAI
         except ImportError as exc:
-            raise ImportError(
-                "OpenAI package not installed. Install with: uv add openai"
-            ) from exc
+            raise ImportError("OpenAI package not installed. Install with: uv add openai") from exc
 
         api_key = os.environ.get("OPENAI_API_KEY")
         if not api_key:
             raise ValueError(
-                "OPENAI_API_KEY environment variable not set. "
-                "Add it to your .env file."
+                "OPENAI_API_KEY environment variable not set. Add it to your .env file."
             )
 
         self._client = OpenAI(api_key=api_key)

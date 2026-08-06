@@ -24,7 +24,7 @@ def check_ollama():
                 print(f"Available models ({len(models)}):")
                 for model in models:
                     name = model.get("name", "unknown")
-                    size = model.get("size", 0) / (1024 ** 3)  # Convert to GB
+                    size = model.get("size", 0) / (1024**3)  # Convert to GB
                     print(f"  - {name} ({size:.2f} GB)")
             else:
                 print("No models found. You may need to pull a model first:")

@@ -48,8 +48,7 @@ class GeminiClient(LLMClient):
         api_key = os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise ValueError(
-                "GEMINI_API_KEY environment variable not set. "
-                "Add it to your .env file."
+                "GEMINI_API_KEY environment variable not set. Add it to your .env file."
             )
 
         self._client = genai.Client(api_key=api_key)

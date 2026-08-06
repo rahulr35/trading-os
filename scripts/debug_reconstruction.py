@@ -1,10 +1,12 @@
 """
-Debug script to understand why trades aren't being reconstructed.
+Debug script to inspect execution data and trade reconstruction behaviour.
 """
 
 from collections import Counter
+
 from trading_os.app.bootstrap import bootstrap
 from trading_os.persistence.trade_repository import TradeRepository
+from trading_os.services.trade_reconstruction_service import TradeReconstructionService
 
 
 def main():
@@ -37,7 +39,9 @@ def main():
     print()
 
     # Analyze each instrument
-    for symbol, symbol_execs in sorted(by_instrument.items(), key=lambda x: len(x[1]), reverse=True):
+    for symbol, symbol_execs in sorted(
+        by_instrument.items(), key=lambda x: len(x[1]), reverse=True
+    ):
         print(f"Symbol: {symbol}")
         print(f"  Total executions: {len(symbol_execs)}")
 
@@ -53,27 +57,14 @@ def main():
 
         print(f"  Buy quantities: {dict(buy_quantities)}")
         print(f"  Sell quantities: {dict(sell_quantities)}")
-
-        # Try to match pairs
-        matched_pairs = 0
-        for buy_exec in buys:
-            for sell_exec in sells:
-                if buy_exec.quantity == sell_exec.quantity and buy_exec.executed_at < sell_exec.executed_at:
-                    matched_pairs += 1
-                    break
-
-        print(f"  Potential matching pairs: {matched_pairs}")
         print()
 
+    # Attempt reconstruction
+    service = TradeReconstructionService()
+    trades = service.reconstruct(executions)
+
     print("-" * 80)
-    print("Current reconstruction logic limitations:")
-    print("  - Only handles exactly 2 executions total")
-    print("  - Requires matching quantities")
-    print("  - Requires same instrument")
-    print()
-    print("Recommendation: Enhance TradeReconstructionService to handle:")
-    print("  - Multiple executions per instrument")
-    print("  - Group by instrument and pair buy/sell executions")
+    print(f"Reconstructed {len(trades)} trade(s) from {len(executions)} execution(s)")
     print("=" * 80)
 
 

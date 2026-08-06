@@ -43,21 +43,25 @@ The current implementation includes:
 
 * Evidence model
 * Trade execution model
-* Trade reconstruction
+* Trade reconstruction (position-based)
 * Trading analytics
 * Performance analytics
 * Persistence layer
 * Repository pattern
 * Prompt generation
-* LLM abstraction with Gemini and OpenAI providers
+* LLM abstraction with Gemini, OpenAI, and Ollama providers
 * Fake LLM client for testing
 * Deterministic trade ID generation using UUID5
+* End-to-end CLI workflow
+* Trade re-verification service
+
 ## LLM Integration Details
 
 The system supports multiple LLM providers with the following priority:
 1. **Gemini** (when GEMINI_API_KEY is set)
-2. **OpenAI** (when OPENAI_API_KEY is set)  
-3. **FakeLLMClient** (fallback for testing and development)
+2. **OpenAI** (when OPENAI_API_KEY is set)
+3. **Ollama** (local, optional)
+4. **FakeLLMClient** (fallback for testing and development)
 
 The Gemini client uses the google-genai package and supports:
 - Model: gemini-2.0-flash (configurable via GEMINI_MODEL)
@@ -117,11 +121,11 @@ The MVP intentionally limits scope.
 Current assumptions include:
 
 * Long positions only
-* Completed trades only
-* Equal entry and exit quantities
-* Simplified reconstruction
+* Completed trades only (no open positions at end of history)
 * No position reversals
-* No scaling
+* No fees or slippage modeling
+
+Note: Position-based reconstruction now supports scaling in/out and partial exits.
 
 Do not expand these capabilities unless explicitly requested.
 
@@ -162,7 +166,6 @@ The architecture is intentionally designed to evolve.
 
 Planned future capabilities include:
 
-* Position reconstruction
 * Market intelligence
 * Supply and Demand analysis
 * Decision intelligence
@@ -207,3 +210,13 @@ A successful AI contribution:
 - Trade IDs now based on sorted execution ID strings for consistency
 - Modified explain_trade() to use get_trades() instead of fresh reconstruction
 - Ensured same executions always produce identical trade IDs
+
+**Position-Based Reconstruction (August 2026):**
+- PositionReconstructor replaced simple execution-pairing as the primary algorithm
+- Supports scaling in/out, partial exits, and reopen after full close
+- Staly docstrings in TradeReconstructionService updated to reflect new pipeline
+
+**Trade Re-verification (August 2026):**
+- TradeReverificationService runs reconstruction twice and compares results
+- Detects non-determinism in trade IDs, quantities, prices, and P&L
+- 7 unit tests cover empty input, single/multiple trades, and non-determinism detection
