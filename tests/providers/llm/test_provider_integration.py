@@ -33,6 +33,21 @@ def test_openai_client_can_generate_content() -> None:
     assert response.strip()
 
 
+@pytest.mark.skipif(not os.environ.get("POOLSIDE_API_KEY"), reason="POOLSIDE_API_KEY not set")
+def test_poolside_client_can_generate_content() -> None:
+    from trading_os.providers.llm.poolside_client import PoolsideClient
+
+    client = PoolsideClient(model=os.environ.get("POOLSIDE_MODEL", "poolside/laguna-s-2.1"))
+
+    try:
+        response = client.generate("Reply with exactly: OK")
+    except RuntimeError as exc:
+        pytest.skip(f"Poolside provider unavailable: {exc}")
+
+    assert isinstance(response, str)
+    assert response.strip()
+
+
 def test_ollama_client_is_skipped_without_runtime() -> None:
     import socket
 
