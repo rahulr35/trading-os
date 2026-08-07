@@ -122,6 +122,31 @@ Completed.
 
 ---
 
+## Immutable Evidence Payload
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* The `Evidence` payload is now stored as an `Immutable` mapping: a read-only,
+  hashable, deeply-frozen value object defined in `domain/evidence.py`.
+* Nested dictionaries and lists are recursively wrapped at construction time,
+  so `evidence.payload["price"] = 100` (and nested mutations) raise
+  `TypeError`.
+* `Evidence.__post_init__` normalises any supplied mapping into `Immutable`,
+  so the domain never holds a mutable payload.
+* The persistence mapper converts the database payload to `Immutable` before
+  constructing the domain object, and back to a plain `dict` for storage.
+
+**Outcome**
+
+Evidence immutability is now enforced end-to-end, resolving the highest-priority
+finding from the architecture recovery review.
+
+---
+
 # High Priority
 
 ## Trade Model Enrichment
@@ -172,14 +197,6 @@ Future improvements include:
 * Reduced duplication
 
 The goal is to improve readability and scalability of the test suite.
-
----
-
-## Immutable Evidence Payload
-
-Evidence payloads currently use mutable dictionaries.
-
-Future versions should introduce immutable payload representations to improve safety and predictability.
 
 ---
 

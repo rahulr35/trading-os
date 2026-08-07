@@ -169,6 +169,15 @@ Current debt items that matter architecturally:
 
 `Evidence` is frozen, but its payload is a mutable dictionary. That contradicts the architecture contract and means evidence can still be mutated indirectly after creation. Since evidence is supposed to be the permanent source of truth, this is the highest-priority issue.
 
+**Resolution (Sprint 1.5):** The payload is now stored as an `Immutable`
+read-only, hashable mapping defined in `domain/evidence.py`. Nested mappings
+and sequences are recursively wrapped at construction time, so every
+mutation attempt (top-level and nested) raises `TypeError`.
+`Evidence.__post_init__` normalises any supplied mapping into `Immutable`, and
+the persistence mapper converts the deserialised database payload to
+`Immutable` *before* constructing the domain object, so the domain never
+receives mutable payloads. Behaviour is unchanged for all callers.
+
 ### Critical 2: Two reconstruction paths exist
 
 Production uses `PositionReconstructor`, but `Trade.from_executions()` is still available and used in tests/helpers. That keeps a second, older reconstruction path alive. This is not just cleanup debt; it is a correctness risk because future changes may update one path and not the other.
