@@ -1,4 +1,4 @@
-from trading_os.cli.main import create_llm_client
+from trading_os.app.bootstrap.providers import create_llm_client
 
 
 def test_create_llm_client_prefers_gemini(monkeypatch):
