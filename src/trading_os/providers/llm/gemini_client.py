@@ -19,6 +19,7 @@ from typing import override
 from google import genai
 from google.genai import types
 
+from trading_os.config.settings import settings
 from trading_os.services.llm_client import LLMClient
 
 
@@ -33,7 +34,7 @@ class GeminiClient(LLMClient):
 
     def __init__(
         self,
-        model: str = "gemini-2.0-flash",
+        model: str = settings.gemini_model,
         temperature: float = 0.7,
         max_tokens: int = 2000,
     ) -> None:

@@ -15,6 +15,7 @@ Example:
 
 import os
 
+from trading_os.config.settings import settings
 from trading_os.services.llm_client import LLMClient
 
 
@@ -29,7 +30,7 @@ class OpenAIClient(LLMClient):
 
     def __init__(
         self,
-        model: str = "gpt-4o-mini",
+        model: str = settings.openai_model,
         temperature: float = 0.7,
         max_tokens: int = 2000,
     ) -> None:
