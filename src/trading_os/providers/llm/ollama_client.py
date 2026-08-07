@@ -2,7 +2,7 @@ from typing import Any
 
 import requests
 
-from trading_os.services.llm_analysis_service import LLMClient
+from trading_os.services.llm_client import LLMClient
 
 
 class OllamaClient(LLMClient):

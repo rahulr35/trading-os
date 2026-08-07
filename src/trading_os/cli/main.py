@@ -1,3 +1,4 @@
+import os
 import sys
 from datetime import date
 from uuid import UUID
@@ -8,6 +9,21 @@ from trading_os.config.settings import settings
 from trading_os.persistence.trade_repository import TradeRepository
 from trading_os.providers.broker.dhan.client import DhanClient
 from trading_os.services.fake_llm_client import FakeLLMClient
+from trading_os.services.llm_client import LLMClient
+
+
+def create_llm_client() -> LLMClient:
+    """Use Gemini when API key is configured, otherwise fall back to OpenAI, then fake client."""
+    if os.environ.get("GEMINI_API_KEY"):
+        from trading_os.providers.llm.gemini_client import GeminiClient
+
+        return GeminiClient(model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"))
+
+    if os.environ.get("OPENAI_API_KEY"):
+        from trading_os.providers.llm.openai_client import OpenAIClient
+
+        return OpenAIClient(model=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"))
+    return FakeLLMClient()
 
 
 def cmd_health() -> None:
@@ -75,9 +91,9 @@ def cmd_analyze_trades() -> None:
     print()
 
     repository = TradeRepository()
-    fake_client = FakeLLMClient()
+    llm_client = create_llm_client()
 
-    analyser = TradingAnalyser(repository=repository, llm_client=fake_client)
+    analyser = TradingAnalyser(repository=repository, llm_client=llm_client)
 
     print("Loading and reconstructing trades...")
     result = analyser.analyze_all_trades()
@@ -124,13 +140,13 @@ def cmd_explain_trade(trade_id: str) -> None:
     try:
         uuid = UUID(trade_id)
     except ValueError:
-        print(f"Error: Invalid trade ID format. Expected UUID.")
+        print("Error: Invalid trade ID format. Expected UUID.")
         sys.exit(1)
 
     repository = TradeRepository()
-    fake_client = FakeLLMClient()
+    llm_client = create_llm_client()
 
-    analyser = TradingAnalyser(repository=repository, llm_client=fake_client)
+    analyser = TradingAnalyser(repository=repository, llm_client=llm_client)
 
     result = analyser.explain_trade(uuid)
 
@@ -206,7 +222,7 @@ def cmd_list_trades() -> None:
         print(f"\n... and {len(trades) - 20} more trades")
 
     print()
-    print(f"Use 'explain-trade <trade-id>' to get detailed analysis of a trade")
+    print("Use 'explain-trade <trade-id>' to get detailed analysis of a trade")
 
 
 def run() -> None:
