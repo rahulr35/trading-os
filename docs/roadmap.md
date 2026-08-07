@@ -132,7 +132,7 @@ Several foundational improvements are planned as the platform grows.
 
 Examples include:
 
-* Position-based reconstruction
+* Position-based reconstruction (completed — the MVP reconstruction engine)
 * Richer Evidence relationships
 * Expanded Market domain
 * Knowledge graph
@@ -140,6 +140,47 @@ Examples include:
 * Additional persistence backends
 
 These improvements strengthen existing capabilities without changing the overall architecture.
+
+---
+
+# Sprint 1.5 — Architecture Foundation Hardening
+
+**Objective**
+
+Strengthen the architectural foundation with zero change to external
+behaviour. Refactoring and hardening only — no new features, no AI
+improvements, no analytics changes, no new broker integrations.
+
+**Completed**
+
+1. **Immutable Evidence payloads** — `Evidence.payload` is now a deeply-frozen,
+   read-only, hashable value (`Immutable` / `ImmutableSequence`). Every
+   mutation (top-level and nested) raises `TypeError`; persistence converts to
+   the immutable form before constructing domain objects.
+2. **Single reconstruction path** — `Trade.from_executions()` is deprecated
+   (retained for backwards compatibility). Production reconstruction uses one
+   path: `Executions → PositionReconstructor → Trade.from_position`.
+3. **Trade persistence clarified** — ADR-001 records that a persisted `Trade`
+   is a lossy projection, not a source of truth.
+4. **Composition root** — `app/bootstrap/` centralises object-graph
+   construction (`create_container().cli()`); `TradingAnalyser` now receives its
+   services instead of constructing them.
+5. **Configuration centralised** — provider URLs, timeouts, and default models
+   moved into `config/settings.py`.
+6. **Documentation recovered** — `ARCHITECTURE_RULES.md` added; architecture,
+   roadmap, and recovery notes reconciled.
+
+**Non-Goals (explicitly out of scope)**
+
+New analytics, AI improvements, optimisation, new providers, async, Unit of
+Work, CQRS, event sourcing, dependency-injection frameworks, plugin systems,
+caching, and performance tuning.
+
+**Definition of Done**
+
+`ruff` passes, `pyright` passes, `pytest` passes, documentation is updated, no
+architectural regressions, and the architecture-recovery findings are
+addressed.
 
 ---
 
