@@ -50,6 +50,7 @@ def test_ollama_connection():
     except Exception as e:
         print(f"[ERROR] Generation failed: {e}")
         import traceback
+
         traceback.print_exc()
 
 

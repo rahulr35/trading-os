@@ -25,33 +25,104 @@ Features should never be blocked by unrelated refactoring.
 
 ---
 
-# High Priority
+# Recently Completed
 
 ## Position-Based Reconstruction
 
 **Status**
 
-Deferred until after the MVP.
+Completed.
 
-**Current Implementation**
+**Progress**
 
-Trades are reconstructed directly from broker executions.
+* Position reconstruction is now the primary reconstruction path (`PositionReconstructor` in `position_reconstruction.py`).
+* Tracks net position changes across buys and sells.
+* Scales into positions (multiple buys before a sell produce a single completed trade).
+* Partial exits produce completed trades for the closed portion while keeping the remainder open.
+* Reopening a position after a full close is treated as a new position.
+* Trades are projected from completed positions via `Trade.from_position()`.
+* Regression tests cover scaling, partial exits, and reopen behaviour.
+* Stale docstrings in `TradeReconstructionService` updated to reflect the new pipeline.
 
-**Future Improvement**
+**Outcome**
 
-Introduce Position reconstruction as the primary business entity.
-
-Benefits:
-
-* Scaling in
-* Scaling out
-* Partial exits
-* Position reversals
-* Multi-day positions
-
-This is the highest-priority architectural improvement after the MVP.
+The reconstruction layer now correctly models real trading sequences while remaining deterministic and testable. The original simple execution-pairing approach has been fully superseded.
 
 ---
+
+## LLM Provider Integration and Provider Testing
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Gemini provider support is now implemented with the maintained `google-genai` SDK.
+* OpenAI provider support added for fallback.
+* Provider selection is covered by unit tests for the fallback ordering: Gemini → OpenAI → FakeLLMClient.
+* Live-provider integration tests are present but guarded so they skip gracefully when credentials or runtime services are unavailable.
+
+**Outcome**
+
+The project now has a resilient LLM provider layer and regression coverage for provider selection.
+
+---
+
+## Deterministic Trade IDs
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Trade IDs are now generated deterministically from the underlying execution set using UUID5.
+* A regression test locks this behavior in so trade reconstruction remains consistent across commands.
+
+**Outcome**
+
+This removes the trade-ID mismatch between list-trades and explain-trade and makes downstream analysis more reliable.
+
+---
+
+## Trade Re-verification
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* `TradeReverificationService` runs reconstruction twice on identical input and compares results.
+* Detects non-determinism: missing trades, unexpected trades, and signature mismatches (ID, quantity, prices, P&L).
+* Produces a `ReverificationReport` with per-trade `TradeVerificationResult`.
+* 7 unit tests cover empty input, single trade, multiple trades, non-determinism detection, immutability, and P&L consistency.
+
+**Outcome**
+
+Reconstruction determinism is now verifiable, providing confidence that the same executions always produce identical trades.
+
+---
+
+## Justfile Virtual Environment
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Updated `justfile` to invoke tools from `.venv/Scripts` directly instead of relying on system `python`.
+* Added `PYTHONPATH=src` equivalent by using `.venv\Scripts\python -m pytest`.
+
+**Outcome**
+
+`just verify` now passes from any shell without manual venv activation.
+
+---
+
+# High Priority
 
 ## Trade Model Enrichment
 
@@ -61,12 +132,12 @@ Future additions include:
 
 * Entry price
 * Exit price
-* Realized P&L
+* Realized P&L (per-trade, currently computed in analytics)
 * Fees
-* Holding duration
+* Holding duration (currently computed in prompt builder)
 * Risk metrics
 
-These values should be derived deterministically during reconstruction.
+These values should be derived deterministically during reconstruction and stored on the Trade entity rather than recomputed in each consumer.
 
 ---
 

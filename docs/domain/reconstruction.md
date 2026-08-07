@@ -79,14 +79,16 @@ Higher-level objects never become the source of truth.
 
 The MVP intentionally implements a simplified reconstruction algorithm.
 
+The current implementation now uses an initial position-based reconstruction path for completed long positions. It tracks net position changes across buy and sell executions, supports partial exits by emitting a completed trade for the closed portion while keeping the remainder open, and reopens a new position when a later buy arrives after a full close.
+
 Current assumptions:
 
 * Long positions only
-* Completed trades only
-* Equal entry and exit quantities
-* No scaling
-* No partial exits
+* Completed trades only (no open positions at end of history)
 * No position reversals
+* Scaling in/out supported (multiple buys before a sell produce one trade)
+* Partial exits supported (sell partially closes, remainder stays open)
+* Reopen after full close treated as a new position
 
 These constraints reduce implementation complexity while establishing the architecture required for future evolution.
 

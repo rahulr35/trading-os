@@ -2,7 +2,6 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-# from trading_os.common.clock import utc_now
 from trading_os.domain.enums import EvidenceSource, EvidenceType
 from trading_os.domain.value_objects import (
     EvidenceId,

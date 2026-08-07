@@ -15,6 +15,10 @@ from trading_os.services.trade_analytics_service import (
 from trading_os.services.trade_explanation_service import TradeExplanationService
 from trading_os.services.trade_import_service import TradeImportService
 from trading_os.services.trade_reconstruction_service import TradeReconstructionService
+from trading_os.services.trade_reverification_service import (
+    ReverificationReport,
+    TradeReverificationService,
+)
 
 
 @dataclass(frozen=True)
@@ -59,6 +63,7 @@ class TradingAnalyser:
         self._analytics_service = TradeAnalyticsService()
         self._llm_analysis_service = LLMAnalysisService(llm_client)
         self._trade_explanation_service = TradeExplanationService(llm_client)
+        self._reverification_service = TradeReverificationService()
 
     def import_trades(
         self,
@@ -187,3 +192,16 @@ class TradingAnalyser:
         """
         executions = self._repository.list_executions()
         return self._reconstruction_service.reconstruct(executions)
+
+    def reverify_trades(self) -> ReverificationReport:
+        """
+        Verify reconstruction determinism by replaying executions.
+
+        Runs the reconstruction pipeline twice on the same persisted
+        executions and compares trade IDs, quantities, prices, and P&L.
+
+        Returns:
+            A report indicating whether all trades are consistent across runs.
+        """
+        executions = self._repository.list_executions()
+        return self._reverification_service.verify(executions)

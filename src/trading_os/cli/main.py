@@ -214,15 +214,59 @@ def cmd_list_trades() -> None:
         pnl = (exit_exec.price - entry.price) * trade.quantity
         outcome = "WIN" if pnl > 0 else "LOSS"
 
-        print(f"{i:3}. {trade.instrument.symbol.value:30} | "
-              f"{trade.side.value:4} {trade.quantity:4} | "
-              f"P&L: {pnl:10.2f} | {outcome}")
+        print(
+            f"{i:3}. {trade.instrument.symbol.value:30} | "
+            f"{trade.side.value:4} {trade.quantity:4} | "
+            f"P&L: {pnl:10.2f} | {outcome}"
+        )
 
     if len(trades) > 20:
         print(f"\n... and {len(trades) - 20} more trades")
 
     print()
     print("Use 'explain-trade <trade-id>' to get detailed analysis of a trade")
+
+
+def cmd_reverify_trades() -> None:
+    """Re-verify that trade reconstruction is deterministic."""
+    bootstrap()
+
+    print("=" * 80)
+    print("Trade Re-verification")
+    print("=" * 80)
+    print()
+
+    repository = TradeRepository()
+    fake_client = FakeLLMClient()
+    analyser = TradingAnalyser(repository=repository, llm_client=fake_client)
+
+    print("Replaying reconstruction on persisted executions...")
+    report = analyser.reverify_trades()
+
+    print(f"[OK] Verified {report.total_trades} trades from {report.total_executions} executions")
+    print()
+
+    if report.all_consistent:
+        print("[PASS] All trades are consistent across reconstruction passes")
+        print("       Reconstruction is deterministic and reproducible.")
+    else:
+        print("[FAIL] Inconsistencies detected:")
+        for result in report.results:
+            if not result.is_consistent:
+                print(f"  Trade {result.trade_id}:")
+                for d in result.discrepancies:
+                    print(f"    - {d}")
+        sys.exit(1)
+
+    print()
+    if report.results:
+        print("Per-trade results:")
+        for result in report.results:
+            status = "PASS" if result.is_consistent else "FAIL"
+            print(f"  [{status}] Trade {result.trade_id}")
+
+    print()
+    print("=" * 80)
 
 
 def run() -> None:
@@ -254,6 +298,9 @@ def run() -> None:
     # list-trades command
     subparsers.add_parser("list-trades", help="List all trades")
 
+    # reverify-trades command
+    subparsers.add_parser("reverify-trades", help="Verify reconstruction determinism")
+
     args = parser.parse_args()
 
     if args.command == "health":
@@ -266,5 +313,7 @@ def run() -> None:
         cmd_explain_trade(args.trade_id)
     elif args.command == "list-trades":
         cmd_list_trades()
+    elif args.command == "reverify-trades":
+        cmd_reverify_trades()
     else:
         parser.print_help()

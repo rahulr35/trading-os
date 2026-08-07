@@ -1,21 +1,21 @@
 """
-Test script to verify the MVP implementation with real Ollama LLM.
+Test script to verify the MVP implementation with a real LLM.
 
 This script will:
 1. Load existing trades from database
-2. Use the real Ollama client to generate explanations
+2. Use the best available LLM client (Gemini → OpenAI → Fake)
 3. Display the results
 """
 
 from trading_os.app.analyser import TradingAnalyser
 from trading_os.app.bootstrap import bootstrap
 from trading_os.persistence.trade_repository import TradeRepository
-from trading_os.providers.llm.ollama_client import OllamaClient
+from trading_os.cli.main import create_llm_client
 
 
 def main():
     print("=" * 80)
-    print("Trading OS - MVP Verification with Ollama")
+    print("Trading OS - MVP Verification")
     print("=" * 80)
     print()
 
@@ -25,10 +25,13 @@ def main():
     print("[OK] Database initialized")
     print()
 
-    # Set up the analyser with real Ollama client
+    # Set up the analyser with the best available LLM client
     repository = TradeRepository()
-    ollama_client = OllamaClient(model="qwen2.5-coder:7b")  # Using your available model
-    analyser = TradingAnalyser(repository=repository, llm_client=ollama_client)
+    llm_client = create_llm_client()
+    print(f"[OK] LLM client: {llm_client.__class__.__name__}")
+    print()
+
+    analyser = TradingAnalyser(repository=repository, llm_client=llm_client)
 
     # Get reconstructed trades
     print("Loading trades from database...")
@@ -42,7 +45,7 @@ def main():
 
     # Test 1: Explain first trade
     print("-" * 80)
-    print("TEST 1: Explaining first trade with Ollama")
+    print("TEST 1: Explaining first trade")
     print("-" * 80)
     first_trade = trades[0]
     print(f"Trade ID: {first_trade.id}")
@@ -53,7 +56,7 @@ def main():
     print(f"Exit Time: {first_trade.exit_time}")
     print()
 
-    print("Generating explanation with Ollama (this may take a while)...")
+    print("Generating explanation...")
     result = analyser.explain_trade(first_trade.id)
 
     if result:
@@ -70,7 +73,7 @@ def main():
     print("-" * 80)
     print("TEST 2: Overall portfolio analysis")
     print("-" * 80)
-    print("Generating overall analysis with Ollama...")
+    print("Generating overall analysis...")
 
     analysis_result = analyser.analyze_all_trades()
 

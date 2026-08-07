@@ -207,11 +207,12 @@ Production code should not accumulate hidden TODOs.
 The current MVP supports:
 
 * Trade execution persistence
-* Trade reconstruction
+* Trade reconstruction (position-based)
 * Trading analytics
 * Performance analytics
-* AI prompt generation
-* LLM abstraction
+* AI prompt generation (portfolio and individual trade)
+* LLM abstraction (Gemini, OpenAI, Ollama, Fake fallback)
 * End-to-end command-line analysis
+* Trade re-verification
 
 This establishes the architectural foundation for future market intelligence and decision intelligence capabilities.

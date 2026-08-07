@@ -83,3 +83,15 @@ def test_analyser_import_raises_error_without_broker_client() -> None:
         assert False, "Should have raised ValueError"
     except ValueError as e:
         assert "Broker client not configured" in str(e)
+
+
+def test_analyser_can_reverify_trades() -> None:
+    """Test that re-verification confirms deterministic reconstruction."""
+    repository = TradeRepository()
+    client = FakeLLMClient()
+    analyser = TradingAnalyser(repository=repository, llm_client=client)
+
+    report = analyser.reverify_trades()
+
+    assert report.all_consistent is True
+    assert report.total_executions >= 0

@@ -50,7 +50,7 @@ Identify:
         holding_minutes = holding_duration.total_seconds() / 60
 
         execution_details = "\n".join(
-            f"  - {i+1}. {exec.side.value} {exec.quantity} @ {exec.price:.2f} at {exec.executed_at.strftime('%Y-%m-%d %H:%M:%S')}"
+            f"  - {i + 1}. {exec.side.value} {exec.quantity} @ {exec.price:.2f} at {exec.executed_at.strftime('%Y-%m-%d %H:%M:%S')}"
             for i, exec in enumerate(trade.executions)
         )
 
@@ -61,8 +61,8 @@ Trade Details:
 - Instrument: {trade.instrument.symbol.value}
 - Side: {trade.side.value}
 - Quantity: {trade.quantity}
-- Entry Time: {trade.entry_time.strftime('%Y-%m-%d %H:%M:%S')}
-- Exit Time: {trade.exit_time.strftime('%Y-%m-%d %H:%M:%S')}
+- Entry Time: {trade.entry_time.strftime("%Y-%m-%d %H:%M:%S")}
+- Exit Time: {trade.exit_time.strftime("%Y-%m-%d %H:%M:%S")}
 - Holding Duration: {holding_minutes:.2f} minutes
 
 Price Action:

@@ -85,16 +85,15 @@ Current concepts include:
 
 * TradeExecution
 * Trade
+* Position
+* PositionReconstructor
 
 Future concepts include:
 
-* Position
 * Portfolio
 * Strategy
 
-Trade reconstruction converts executions into completed trades.
-
-Future versions will reconstruct positions before deriving trades.
+Trade reconstruction converts executions into completed trades via position-based reconstruction.
 
 ---
 

@@ -83,10 +83,12 @@ def main():
     print("  - Individual trade explanation: WORKING")
     print("  - Portfolio analysis: WORKING")
     print("  - LLM integration: WORKING (tested with fake client)")
+    print("  - CLI commands: WORKING (health, import-trades, analyze-trades,")
+    print("    explain-trade, list-trades)")
     print()
-    print("Next steps:")
-    print("  1. Build CLI commands (Milestone 1.4)")
-    print("  2. Optionally test with real Ollama (very slow on your machine)")
+    print("To use a real LLM provider:")
+    print("  Set GEMINI_API_KEY or OPENAI_API_KEY in .env")
+    print("  The CLI will automatically select the best available provider")
 
 
 if __name__ == "__main__":

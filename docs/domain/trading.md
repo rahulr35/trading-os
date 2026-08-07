@@ -27,22 +27,7 @@ The output of the Trading domain becomes the foundation for analytics and AI exp
 
 # Domain Model
 
-The Trading domain currently consists of two primary business concepts.
-
-```text
-TradeExecution
-        │
-        ▼
-TradeReconstructor
-        │
-        ▼
-Trade
-        │
-        ▼
-TradeAnalytics
-```
-
-Future versions will introduce Position reconstruction.
+The Trading domain currently consists of three primary business concepts.
 
 ```text
 TradeExecution
@@ -57,10 +42,10 @@ Position
 Trade Projection
         │
         ▼
-Analytics
+TradeAnalytics
 ```
 
-This evolution will support scaling, partial exits, reversals, and more realistic trading behaviour.
+Position reconstruction is the primary business entity. Trades become a projection derived from completed positions.
 
 ---
 
@@ -156,12 +141,12 @@ The MVP intentionally supports a simplified trading model.
 
 Assumptions include:
 
-* Completed trades only
+* Completed trades only (no open positions at end of history)
 * Long positions only
-* Equal entry and exit quantities
-* No partial exits
-* No scaling
 * No position reversals
+* Scaling in/out supported
+* Partial exits supported
+* Reopen after full close as new position
 
 These constraints keep the reconstruction algorithm deterministic and easy to validate.
 
@@ -169,22 +154,19 @@ These constraints keep the reconstruction algorithm deterministic and easy to va
 
 # Future Evolution
 
-The simplified reconstruction algorithm is temporary.
+The current implementation uses position-based reconstruction, which tracks net
+position changes across buys and sells.
 
-Future versions will reconstruct Positions before deriving Trades.
+Remaining future work includes:
 
-Position reconstruction will support:
+* Position reversals (short positions)
+* Multi-day positions
+* Additional derived fields on the Trade model (entry/exit price, realized P&L, fees)
+* TradeAnalyticsService could consume Position-level data for richer statistics
 
-* Scale in
-* Scale out
-* Partial exits
-* Multiple fills
-* Position reversals
-* Multi-day trades
+Trade reconstruction remains a projection over completed positions.
 
-Trade reconstruction will then become a projection over completed positions rather than operating directly on executions.
-
-This change improves correctness without changing the surrounding architecture.
+This evolution improves correctness without changing the surrounding architecture.
 
 ---
 
