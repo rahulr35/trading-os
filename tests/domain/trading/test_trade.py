@@ -1,6 +1,8 @@
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from trading_os.domain.market.exchange import Exchange
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
@@ -24,6 +26,7 @@ def execution(quantity: int) -> TradeExecution:
 
 
 def test_create_trade_from_executions() -> None:
+    """Legacy compatibility: Trade.from_executions is deprecated but retained."""
     entry = execution(quantity=10)
 
     exit = replace(
@@ -32,7 +35,8 @@ def test_create_trade_from_executions() -> None:
         executed_at=entry.executed_at + timedelta(minutes=10),
     )
 
-    trade = Trade.from_executions([entry, exit])
+    with pytest.deprecated_call():
+        trade = Trade.from_executions([entry, exit])
 
     assert trade.quantity == 10
     assert trade.entry_time == entry.executed_at

@@ -36,7 +36,7 @@ Persistence
 Evidence
         │
         ▼
-Trade Reconstruction
+PositionReconstructor → Trade
         │
         ▼
 Knowledge & Analytics
@@ -102,13 +102,29 @@ Examples:
 
 * TradeExecution
 * Trade
-* Position (future)
+* Position
 
 The Trading domain models what the trader actually did.
 
-Trade reconstruction transforms executions into completed trades.
+Trade reconstruction transforms executions into completed trades via position
+reconstruction. The single, canonical path is:
 
-Future versions will reconstruct positions before deriving trades.
+```text
+Executions (Evidence)
+        │
+        ▼
+PositionReconstructor
+        │
+        ▼
+Position
+        │
+        ▼
+Trade (from_position)
+```
+
+`PositionReconstructor` is the only reconstruction engine. `Trade.from_executions()`
+is deprecated legacy (retained for backwards compatibility only); production
+routes through `PositionReconstructor` → `Trade.from_position`.
 
 ---
 

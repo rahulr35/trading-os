@@ -11,9 +11,13 @@ JsonDict = dict[str, Any]
 class DhanClient:
     """Thin client for the Dhan REST API."""
 
-    BASE_URL = "https://api.dhan.co/v2"  # TODO(TD-005): Move to application configuration.
-
-    def __init__(self, timeout: int = 30) -> None:
+    def __init__(
+        self,
+        *,
+        base_url: str = settings.dhan_base_url,
+        timeout: int | float = settings.dhan_timeout,
+    ) -> None:
+        self._base_url = base_url
         self._timeout = timeout
 
     @property
@@ -31,7 +35,7 @@ class DhanClient:
         page: int = 0,
     ) -> list[JsonDict]:
         response = requests.get(
-            (f"{self.BASE_URL}/trades/{from_date.isoformat()}/{to_date.isoformat()}/{page}"),
+            (f"{self._base_url}/trades/{from_date.isoformat()}/{to_date.isoformat()}/{page}"),
             headers=self._headers,
             timeout=self._timeout,
         )

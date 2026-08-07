@@ -2,20 +2,22 @@ from typing import Any
 
 import requests
 
+from trading_os.config.settings import settings
 from trading_os.services.llm_client import LLMClient
 
 
 class OllamaClient(LLMClient):
     """LLM client backed by a local Ollama instance."""
 
-    BASE_URL = "http://localhost:11434/api/generate"
-
     def __init__(
         self,
         model: str,
-        timeout: float = 120.0,
+        *,
+        base_url: str = settings.ollama_base_url,
+        timeout: float = settings.ollama_timeout,
     ) -> None:
         self._model = model
+        self._base_url = base_url
         self._timeout = timeout
 
     def generate(
@@ -23,7 +25,7 @@ class OllamaClient(LLMClient):
         prompt: str,
     ) -> str:
         response = requests.post(
-            self.BASE_URL,
+            self._base_url,
             json={
                 "model": self._model,
                 "prompt": prompt,

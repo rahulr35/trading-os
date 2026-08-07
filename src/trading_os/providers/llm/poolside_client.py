@@ -19,6 +19,7 @@ Example:
 import os
 from typing import override
 
+from trading_os.config.settings import settings
 from trading_os.services.llm_client import LLMClient
 
 
@@ -34,11 +35,11 @@ class PoolsideClient(LLMClient):
         - POOLSIDE_API_KEY environment variable
     """
 
-    BASE_URL = "https://inference.poolside.ai/v1"
-
     def __init__(
         self,
-        model: str = "poolside/laguna-s-2.1",
+        model: str = settings.poolside_model,
+        *,
+        base_url: str = settings.poolside_base_url,
         temperature: float = 0.7,
         max_tokens: int = 2000,
     ) -> None:
@@ -47,6 +48,7 @@ class PoolsideClient(LLMClient):
 
         Args:
             model: Poolside model to use (poolside/laguna-s-2.1, etc.)
+            base_url: Poolside inference endpoint.
             temperature: Sampling temperature (0.0-2.0)
             max_tokens: Maximum tokens in response
         """
@@ -63,7 +65,7 @@ class PoolsideClient(LLMClient):
 
         self._client = OpenAI(
             api_key=api_key,
-            base_url=self.BASE_URL,
+            base_url=base_url,
         )
         self._model = model
         self._temperature = temperature

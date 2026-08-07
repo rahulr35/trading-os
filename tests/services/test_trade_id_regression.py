@@ -1,8 +1,9 @@
 from datetime import UTC, datetime
-from trading_os.domain.trading import Trade, TradeExecution, TradeSide
+from trading_os.domain.trading import TradeExecution, TradeSide
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
 from trading_os.domain.market.exchange import Exchange
+from trading_os.services.trade_reconstruction_service import TradeReconstructionService
 
 
 def create_execution(
@@ -27,7 +28,9 @@ def test_trade_id_determinism():
     entry = create_execution(100, 1000.0, t1, TradeSide.BUY)
     exit = create_execution(100, 1010.0, t2, TradeSide.SELL)
 
-    trade_a = Trade.from_executions([entry, exit])
-    trade_b = Trade.from_executions([entry, exit])
+    service = TradeReconstructionService()
+
+    trade_a = service.reconstruct([entry, exit])[0]
+    trade_b = service.reconstruct([entry, exit])[0]
 
     assert trade_a.id == trade_b.id

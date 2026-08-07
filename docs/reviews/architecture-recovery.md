@@ -182,9 +182,27 @@ receives mutable payloads. Behaviour is unchanged for all callers.
 
 Production uses `PositionReconstructor`, but `Trade.from_executions()` is still available and used in tests/helpers. That keeps a second, older reconstruction path alive. This is not just cleanup debt; it is a correctness risk because future changes may update one path and not the other.
 
+**Resolution (Sprint 1.5):** `Trade.from_executions()` is now **deprecated**
+(`DeprecationWarning` + updated docstring) and retained only for backwards
+compatibility — it is not deleted. It has **no production callers**; production
+reconstruction routes exclusively through `PositionReconstructor.reconstruct()`
+→ `Trade.from_position()` via `TradeReconstructionService` /
+`TradeReconstructor`. Test helpers and closed-pair tests were migrated onto the
+single production path; one dedicated compatibility test retains coverage of the
+deprecated method. There is now exactly one production reconstruction path:
+`Evidence → PositionReconstructor → Trade`.
+
 ### Critical 3: Persisted trade records are lossy
 
 `TradeRepository.list_trades()` reconstructs `Trade` objects without executions. That means persisted trades are not sufficient to reproduce the full analytical context. For an evidence-driven system, that is an architectural limitation that should be addressed or removed.
+
+**Resolution (Sprint 1.5):** Clarified by decision record
+`docs/decisions/001-trade-persistence-model.md`: a persisted `Trade` is a
+**lossy projection**, not a source of truth. The production write path
+persists only executions; `save_trade` / `list_trades` are a lossy display
+cache that is not used by any CLI command (trades are always reconstructed from
+executions). `TradeRepository` docstrings now state this contract. No
+behaviour change.
 
 ## 12. Sprint 2 Readiness
 
@@ -199,3 +217,43 @@ The repo is ready to continue into Sprint 2 only if Sprint 2 starts with archite
 - move remaining configuration literals out of provider code.
 
 If Sprint 2 is expected to add new market intelligence features without addressing the evidence contract first, the architecture will drift further from the project’s own principles.
+
+---
+
+## 13. Sprint 1.5 Resolution Summary
+
+Sprint 1.5 was a refactoring-and-hardening sprint. Behaviour is unchanged; the
+quality gate stays green. The recovery findings were addressed as follows.
+
+### Critical Issues
+
+| # | Finding | Resolution |
+|---|---------|------------|
+| 1 | Evidence payload mutability | EPIC 1: `Immutable` / `ImmutableSequence` in `domain/evidence.py`; persistence converts to `Immutable` before domain construction. |
+| 2 | Two reconstruction paths | EPIC 2: `Trade.from_executions()` deprecated (kept for compat); production uses `PositionReconstructor` → `Trade.from_position` only. |
+| 3 | Lossy persisted trade records | EPIC 3: ADR-001 clarifies persisted `Trade` is a lossy projection; docstrings updated. |
+
+### Technical Debt items (§10)
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Mutable evidence payloads | Resolved (EPIC 1). |
+| 2 | Duplicate trade reconstruction API | Resolved (EPIC 2 — deprecated, no production callers). |
+| 3 | Lossy persisted trade records | Resolved (EPIC 3 — documented as projection). |
+| 4 | Repository lifecycle control | Documented in ADR-001; session handling is intentionally kept simple for the MVP (see "Non-Goals": no Unit of Work). |
+| 5 | Hard-coded broker base URL | Resolved (EPIC 5 — moved to configuration). |
+
+### Additional hardening
+
+* EPIC 4: composition root introduced (`app/bootstrap/`) — object-graph
+  construction centralised; `TradingAnalyser` now receives its services.
+* EPIC 5: provider URLs, timeouts, and default models moved into
+  `config/settings.py` (environment-overridable).
+* EPIC 6: `docs/ARCHITECTURE_RULES.md` and a sprint summary added.
+
+### Sprint 2 Readiness
+
+Verdict: **ready.** All five minimum-recovery items from §12 are addressed,
+evidence is immutable, a single reconstruction path exists, and configuration
+is centralised.
+

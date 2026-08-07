@@ -159,30 +159,28 @@ Business rules belong in deterministic software.
 
 ---
 
-# Future Direction
+# Current Direction: Position Reconstruction
 
-The current implementation reconstructs Trades directly from executions.
-
-This is sufficient for the MVP but does not support more advanced trading behaviour.
-
-Future versions will introduce Position reconstruction.
+The implementation reconstructs Trades from executions via position
+reconstruction. This is the MVP, and it supports advanced trading behaviour
+(scaling in/out, partial exits, multiple fills) that execution pairing cannot.
 
 ```text
 TradeExecution
         │
         ▼
-Position Reconstruction
+PositionReconstructor
         │
         ▼
 Position
         │
         ▼
-Trade Projection
+Trade (projection)
 ```
 
-The Position becomes the primary business entity.
+The Position is the primary business entity during reconstruction.
 
-Trades become a projection derived from completed positions.
+Trades are a projection derived from completed positions.
 
 ---
 
@@ -207,7 +205,7 @@ A Position-based model naturally represents these behaviours.
 
 # Position Lifecycle
 
-Future reconstruction will track changes in net position rather than pairing executions.
+Reconstruction tracks changes in net position rather than pairing executions.
 
 Conceptually:
 

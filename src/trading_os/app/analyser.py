@@ -49,6 +49,11 @@ class TradingAnalyser:
     - Reconstruct trades from executions
     - Calculate analytics
     - Generate AI explanations
+
+    Services are accepted as constructor arguments (dependency inversion) so
+    that construction can be centralised in the composition root
+    (``trading_os.app.bootstrap``). Defaults are provided for backwards
+    compatibility with callers that do not inject them.
     """
 
     def __init__(
@@ -56,14 +61,22 @@ class TradingAnalyser:
         repository: TradeRepository,
         llm_client: LLMClient,
         broker_client: DhanClient | None = None,
+        *,
+        reconstruction_service: TradeReconstructionService | None = None,
+        analytics_service: TradeAnalyticsService | None = None,
+        llm_analysis_service: LLMAnalysisService | None = None,
+        trade_explanation_service: TradeExplanationService | None = None,
+        reverification_service: TradeReverificationService | None = None,
     ) -> None:
         self._repository = repository
         self._broker_client = broker_client
-        self._reconstruction_service = TradeReconstructionService()
-        self._analytics_service = TradeAnalyticsService()
-        self._llm_analysis_service = LLMAnalysisService(llm_client)
-        self._trade_explanation_service = TradeExplanationService(llm_client)
-        self._reverification_service = TradeReverificationService()
+        self._reconstruction_service = reconstruction_service or TradeReconstructionService()
+        self._analytics_service = analytics_service or TradeAnalyticsService()
+        self._llm_analysis_service = llm_analysis_service or LLMAnalysisService(llm_client)
+        self._trade_explanation_service = trade_explanation_service or TradeExplanationService(
+            llm_client
+        )
+        self._reverification_service = reverification_service or TradeReverificationService()
 
     def import_trades(
         self,
