@@ -95,6 +95,13 @@ If information changes, new evidence is created.
 
 Historical evidence remains intact.
 
+The envelope is a frozen dataclass, and the payload is stored as an
+`Immutable` mapping: a read-only, hashable, deeply-frozen value object.
+Nested dictionaries and lists are recursively wrapped at construction time, so
+neither the payload nor any nested value can be mutated after creation. The
+persistence layer may deserialize into mutable structures internally, but it
+converts to the immutable representation before constructing the domain object.
+
 ---
 
 ## Observable
