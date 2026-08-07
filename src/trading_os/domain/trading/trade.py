@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid5
+import warnings
 
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.trading.trade_execution import TradeExecution
@@ -43,6 +44,23 @@ class Trade:
         cls,
         executions: list[TradeExecution],
     ) -> "Trade":
+        """
+        Reconstruct a single Trade from executions.
+
+        .. deprecated::
+            This is the legacy single-trade reconstruction path. Trading OS now
+            reconstructs trades exclusively via position-based reconstruction:
+            Evidence (executions) → ``PositionReconstructor`` → ``Position`` →
+            ``Trade.from_position``. Use ``TradeReconstructionService`` (or
+            ``TradeReconstructor``) instead. This method is retained only for
+            backwards compatibility and legacy test coverage.
+        """
+        warnings.warn(
+            "Trade.from_executions is deprecated. Reconstruct via "
+            "PositionReconstructor -> Trade.from_position instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         if not executions:
             raise ValueError("Trade requires at least one execution.")
 

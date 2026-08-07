@@ -4,11 +4,11 @@ from datetime import timedelta
 from tests.helpers.execution_factory import create_execution
 from tests.helpers.trade_factory import create_trade
 from trading_os.domain.market.market_symbol import MarketSymbol
-from trading_os.domain.trading.trade import Trade
 from trading_os.domain.trading.trade_side import TradeSide
 from trading_os.services.trade_analytics_service import (
     TradeAnalyticsService,
 )
+from trading_os.services.trade_reconstruction_service import TradeReconstructionService
 
 
 def test_summary_returns_basic_statistics() -> None:
@@ -47,7 +47,7 @@ def test_performance_returns_basic_statistics() -> None:
         executed_at=entry1.executed_at + timedelta(minutes=10),
     )
 
-    winning_trade = Trade.from_executions([entry1, exit1])
+    winning_trade = TradeReconstructionService().reconstruct([entry1, exit1])[0]
 
     # Losing trade
     entry2 = replace(
@@ -63,7 +63,7 @@ def test_performance_returns_basic_statistics() -> None:
         executed_at=entry2.executed_at + timedelta(minutes=5),
     )
 
-    losing_trade = Trade.from_executions([entry2, exit2])
+    losing_trade = TradeReconstructionService().reconstruct([entry2, exit2])[0]
 
     summary = TradeAnalyticsService.performance(
         [

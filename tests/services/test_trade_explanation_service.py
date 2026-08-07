@@ -3,10 +3,11 @@ from datetime import UTC, datetime, timedelta
 from trading_os.domain.market.exchange import Exchange
 from trading_os.domain.market.instrument import Instrument
 from trading_os.domain.market.market_symbol import MarketSymbol
-from trading_os.domain.trading import Trade, TradeExecution, TradeSide
+from trading_os.domain.trading import TradeExecution, TradeSide
 from trading_os.services.fake_llm_client import FakeLLMClient
 from trading_os.services.prompt_builder import PromptBuilder
 from trading_os.services.trade_explanation_service import TradeExplanationService
+from trading_os.services.trade_reconstruction_service import TradeReconstructionService
 
 
 def create_execution(
@@ -48,7 +49,7 @@ def test_build_trade_explanation_prompt_for_winning_trade() -> None:
         executed_at=exit_time,
     )
 
-    trade = Trade.from_executions([entry, exit])
+    trade = TradeReconstructionService().reconstruct([entry, exit])[0]
 
     prompt = PromptBuilder.build_trade_explanation(trade)
 
@@ -79,7 +80,7 @@ def test_build_trade_explanation_prompt_for_losing_trade() -> None:
         executed_at=exit_time,
     )
 
-    trade = Trade.from_executions([entry, exit])
+    trade = TradeReconstructionService().reconstruct([entry, exit])[0]
 
     prompt = PromptBuilder.build_trade_explanation(trade)
 
@@ -110,7 +111,7 @@ def test_trade_explanation_service_explains_trade() -> None:
         executed_at=exit_time,
     )
 
-    trade = Trade.from_executions([entry, exit])
+    trade = TradeReconstructionService().reconstruct([entry, exit])[0]
 
     client = FakeLLMClient()
     service = TradeExplanationService(client)
@@ -138,7 +139,7 @@ def test_trade_explanation_service_finds_trade_by_id() -> None:
         executed_at=entry_time + timedelta(minutes=10),
     )
 
-    trade = Trade.from_executions([entry, exit])
+    trade = TradeReconstructionService().reconstruct([entry, exit])[0]
     trades = [trade]
 
     client = FakeLLMClient()
@@ -169,7 +170,7 @@ def test_trade_explanation_service_returns_none_for_missing_trade() -> None:
         executed_at=entry_time + timedelta(minutes=10),
     )
 
-    trade = Trade.from_executions([entry, exit])
+    trade = TradeReconstructionService().reconstruct([entry, exit])[0]
     trades = [trade]
 
     client = FakeLLMClient()
