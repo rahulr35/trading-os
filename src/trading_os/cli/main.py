@@ -13,7 +13,10 @@ from trading_os.services.llm_client import LLMClient
 
 
 def create_llm_client() -> LLMClient:
-    """Use Gemini when API key is configured, otherwise fall back to OpenAI, then fake client."""
+    """Select the best available LLM provider.
+
+    Preference order: Gemini -> OpenAI -> Poolside -> Fake (for testing).
+    """
     if os.environ.get("GEMINI_API_KEY"):
         from trading_os.providers.llm.gemini_client import GeminiClient
 
@@ -23,6 +26,12 @@ def create_llm_client() -> LLMClient:
         from trading_os.providers.llm.openai_client import OpenAIClient
 
         return OpenAIClient(model=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"))
+
+    if os.environ.get("POOLSIDE_API_KEY"):
+        from trading_os.providers.llm.poolside_client import PoolsideClient
+
+        return PoolsideClient(model=os.environ.get("POOLSIDE_MODEL", "poolside/laguna-s-2.1"))
+
     return FakeLLMClient()
 
 
