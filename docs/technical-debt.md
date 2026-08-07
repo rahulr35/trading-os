@@ -147,6 +147,70 @@ finding from the architecture recovery review.
 
 ---
 
+## Single Reconstruction Path
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* `Trade.from_executions()` is deprecated (`DeprecationWarning` + docstring)
+  and retained only for backwards compatibility. It is no longer the reconstruction
+  engine.
+* There are no production callers of `Trade.from_executions()`; production
+  reconstruction routes exclusively through `PositionReconstructor` ->
+  `Trade.from_position` (via `TradeReconstructionService` / `TradeReconstructor`).
+* Test helpers and closed-pair tests were migrated onto the single production
+  path; the legacy method keeps one dedicated compatibility test that also
+  asserts the deprecation warning.
+
+**Outcome**
+
+There is now exactly one production reconstruction path, eliminating the
+silent-divergence risk noted in the architecture recovery review.
+
+---
+
+## Trade Persistence Clarified
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* `docs/decisions/001-trade-persistence-model.md` records the decision: a
+  persisted `Trade` is a **lossy projection**, not a source of truth.
+* `TradeRepository.save_trade` / `list_trades` docstrings now state the
+  projection semantics; the production write path persists only executions.
+
+**Outcome**
+
+The "lossy persisted trade records" finding is resolved as documentation +
+contract clarification, with no behaviour change.
+
+---
+
+## Configuration Centralised
+
+**Status**
+
+Completed.
+
+**Progress**
+
+* Provider URLs, timeouts, and default models moved from hardcoded constants
+  and TODOs into `config/settings.py` (environment-overridable).
+* Removes the `DhanClient` `TODO(TD-005)` and the Ollama/Poolside base-URL
+  class constants.
+
+**Outcome**
+
+All provider defaults now live in configuration instead of source code.
+
+---
+
 # High Priority
 
 ## Trade Model Enrichment
